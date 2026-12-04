@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from '
 import { INITIAL_FORMULAS } from '../data/formulasAndNotesData';
 import { INITIAL_IMP_QUESTIONS, INITIAL_MCQS } from '../data/impAndMcqData';
 import { INITIAL_PAPERS } from '../data/papersData';
+import { INITIAL_SMART_CHAPTERS } from '../data/smartTextbookData';
 import {
   BadgeItem,
   CustomContentStore,
@@ -9,6 +10,7 @@ import {
   IMPQuestion,
   MCQQuestion,
   PaperItem,
+  SmartTextbookChapter,
   StudentState,
   TestAttempt,
 } from '../types';
@@ -34,6 +36,7 @@ const DEFAULT_CUSTOM_CONTENT: CustomContentStore = {
   mcqs: [],
   formulas: [],
   papers: [],
+  smartChapters: [],
 };
 
 function getInitialState(): StudentState {
@@ -44,6 +47,7 @@ function getInitialState(): StudentState {
     streak: { current: 1, longest: 1, lastActiveDate: today },
     revisedQuestionIds: [],
     bookmarkedFormulaIds: [],
+    completedReaderChapterIds: [],
     testHistory: [],
     customContent: DEFAULT_CUSTOM_CONTENT,
     adminPasscode: '2027',
@@ -76,12 +80,14 @@ function getInitialState(): StudentState {
       },
       revisedQuestionIds: Array.isArray(parsed.revisedQuestionIds) ? parsed.revisedQuestionIds : [],
       bookmarkedFormulaIds: Array.isArray(parsed.bookmarkedFormulaIds) ? parsed.bookmarkedFormulaIds : [],
+      completedReaderChapterIds: Array.isArray(parsed.completedReaderChapterIds) ? parsed.completedReaderChapterIds : [],
       testHistory: Array.isArray(parsed.testHistory) ? parsed.testHistory : [],
       customContent: {
         impQuestions: Array.isArray(parsed.customContent?.impQuestions) ? parsed.customContent!.impQuestions : [],
         mcqs: Array.isArray(parsed.customContent?.mcqs) ? parsed.customContent!.mcqs : [],
         formulas: Array.isArray(parsed.customContent?.formulas) ? parsed.customContent!.formulas : [],
         papers: Array.isArray(parsed.customContent?.papers) ? parsed.customContent!.papers : [],
+        smartChapters: Array.isArray(parsed.customContent?.smartChapters) ? parsed.customContent!.smartChapters : [],
       },
       adminPasscode: typeof parsed.adminPasscode === 'string' && parsed.adminPasscode.length >= 4 ? parsed.adminPasscode : '2027',
     };
@@ -102,17 +108,20 @@ interface AppContextValue {
   allMCQs: MCQQuestion[];
   allFormulas: FormulaCard[];
   allPapers: PaperItem[];
+  allSmartChapters: SmartTextbookChapter[];
   badges: BadgeItem[];
   toast: ToastMessage | null;
   showToast: (text: string, tone?: 'success' | 'info' | 'error') => void;
   setStudentName: (name: string) => void;
   toggleRevisedIMP: (questionId: string) => void;
   toggleBookmarkFormula: (formulaId: string) => void;
+  markReaderChapterCompleted: (chapterId: string) => boolean;
   recordTestAttempt: (attempt: TestAttempt) => void;
   addCustomIMP: (item: Omit<IMPQuestion, 'id' | 'isCustom'>) => void;
   addCustomMCQ: (item: Omit<MCQQuestion, 'id' | 'isCustom'>) => void;
   addCustomFormula: (item: Omit<FormulaCard, 'id' | 'isCustom'>) => void;
   addCustomPaper: (item: Omit<PaperItem, 'id' | 'isCustom'>) => void;
+  saveCustomSmartChapter: (item: Omit<SmartTextbookChapter, 'id' | 'isCustom'> & { id?: string }) => void;
   deleteCustomItem: (category: keyof CustomContentStore, id: string) => void;
   updateAdminPasscode: (newCode: string) => void;
   importFullBackup: (jsonText: string) => boolean;
@@ -163,6 +172,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     () => [...state.customContent.papers, ...INITIAL_PAPERS],
     [state.customContent.papers]
   );
+
+  // Merge custom Smart Textbook chapters, allowing custom entries to override built-in chapters for the same chapterId
+  const allSmartChapters = useMemo(() => {
+    const customChapterIds = new Set(state.customContent.smartChapters.map((c) => c.chapterId));
+    const nonOverriddenInitial = INITIAL_SMART_CHAPTERS.filter(
+      (c) => !customChapterIds.has(c.chapterId)
+    );
+    return [...state.customContent.smartChapters, ...nonOverriddenInitial];
+  }, [state.customContent.smartChapters]);
 
   const badges = useMemo<BadgeItem[]>(() => {
     const testsCount = state.testHistory.length;
@@ -277,6 +295,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   };
 
+  const markReaderChapterCompleted = (chapterId: string): boolean => {
+    if (state.completedReaderChapterIds.includes(chapterId)) {
+      return false;
+    }
+    const today = getTodayDateString();
+    setState((prev) => {
+      if (prev.completedReaderChapterIds.includes(chapterId)) return prev;
+      const diff = getDateDiffInDays(prev.streak.lastActiveDate, today);
+      let current = prev.streak.current;
+      if (diff === 1) current += 1;
+      else if (diff > 1) current = 1;
+
+      return {
+        ...prev,
+        xp: prev.xp + 20,
+        streak: {
+          current,
+          longest: Math.max(prev.streak.longest, current),
+          lastActiveDate: today,
+        },
+        completedReaderChapterIds: [...prev.completedReaderChapterIds, chapterId],
+      };
+    });
+    showToast('શાબાશ! ટોપિક વંચાઈ ગયો — તમને +20 XP મળ્યા.');
+    return true;
+  };
+
   const recordTestAttempt = (attempt: TestAttempt) => {
     const earnedXP = Math.max(15, attempt.correctCount * 10 + (attempt.accuracy >= 80 ? 25 : 0));
     const today = getTodayDateString();
@@ -366,6 +411,36 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     showToast('નવું PDF પેપર સફળતાપૂર્વક ઉમેરાઈ ગયું.');
   };
 
+  const saveCustomSmartChapter = (
+    item: Omit<SmartTextbookChapter, 'id' | 'isCustom'> & { id?: string }
+  ) => {
+    const targetId = item.id && item.id.startsWith('custom-smart-')
+      ? item.id
+      : `custom-smart-${item.chapterId}-${Date.now()}`;
+    const saved: SmartTextbookChapter = {
+      ...item,
+      id: targetId,
+      isCustom: true,
+    };
+    setState((prev) => {
+      const existingIndex = prev.customContent.smartChapters.findIndex(
+        (c) => c.id === saved.id || c.chapterId === saved.chapterId
+      );
+      const nextSmartChapters =
+        existingIndex >= 0
+          ? prev.customContent.smartChapters.map((c, idx) => (idx === existingIndex ? saved : c))
+          : [saved, ...prev.customContent.smartChapters];
+      return {
+        ...prev,
+        customContent: {
+          ...prev.customContent,
+          smartChapters: nextSmartChapters,
+        },
+      };
+    });
+    showToast('સ્માર્ટ પાઠ્યપુસ્તક પ્રકરણ સફળતાપૂર્વક સાચવાઈ ગયું.');
+  };
+
   const deleteCustomItem = (category: keyof CustomContentStore, id: string) => {
     setState((prev) => ({
       ...prev,
@@ -400,12 +475,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         streak: parsed.streak ?? prev.streak,
         revisedQuestionIds: Array.isArray(parsed.revisedQuestionIds) ? parsed.revisedQuestionIds : prev.revisedQuestionIds,
         bookmarkedFormulaIds: Array.isArray(parsed.bookmarkedFormulaIds) ? parsed.bookmarkedFormulaIds : prev.bookmarkedFormulaIds,
+        completedReaderChapterIds: Array.isArray(parsed.completedReaderChapterIds) ? parsed.completedReaderChapterIds : prev.completedReaderChapterIds,
         testHistory: Array.isArray(parsed.testHistory) ? parsed.testHistory : prev.testHistory,
         customContent: parsed.customContent ? {
           impQuestions: Array.isArray(parsed.customContent.impQuestions) ? parsed.customContent.impQuestions : [],
           mcqs: Array.isArray(parsed.customContent.mcqs) ? parsed.customContent.mcqs : [],
           formulas: Array.isArray(parsed.customContent.formulas) ? parsed.customContent.formulas : [],
           papers: Array.isArray(parsed.customContent.papers) ? parsed.customContent.papers : [],
+          smartChapters: Array.isArray(parsed.customContent.smartChapters) ? parsed.customContent.smartChapters : [],
         } : prev.customContent,
       }));
       showToast('તમારો સંપૂર્ણ ડેટા સફળતાપૂર્વક રિસ્ટોર થઈ ગયો!');
@@ -427,6 +504,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         mcqs: Array.isArray(parsed.mcqs) ? parsed.mcqs : [],
         formulas: Array.isArray(parsed.formulas) ? parsed.formulas : [],
         papers: Array.isArray(parsed.papers) ? parsed.papers : [],
+        smartChapters: Array.isArray(parsed.smartChapters) ? parsed.smartChapters : [],
       };
       setState((prev) => ({
         ...prev,
@@ -438,9 +516,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                 mcqs: [...incoming.mcqs, ...prev.customContent.mcqs],
                 formulas: [...incoming.formulas, ...prev.customContent.formulas],
                 papers: [...incoming.papers, ...prev.customContent.papers],
+                smartChapters: [
+                  ...incoming.smartChapters,
+                  ...prev.customContent.smartChapters.filter(
+                    (existing) => !incoming.smartChapters.some((inc) => inc.chapterId === existing.chapterId)
+                  ),
+                ],
               },
       }));
-      showToast('કસ્ટમ પ્રશ્નબેંક સફળતાપૂર્વક ઇમ્પોર્ટ થઈ ગઈ!');
+      showToast('કસ્ટમ પ્રશ્નબેંક અને સ્માર્ટ પાઠ્યપુસ્તક સફળતાપૂર્વક ઇમ્પોર્ટ થઈ ગયું!');
       return true;
     } catch {
       showToast('પ્રશ્નબેંક JSON અમાન્ય છે.', 'error');
@@ -456,6 +540,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       streak: { current: 1, longest: 1, lastActiveDate: today },
       revisedQuestionIds: [],
       bookmarkedFormulaIds: [],
+      completedReaderChapterIds: [],
       testHistory: [],
     }));
     showToast('અભ્યાસની પ્રગતિ રીસેટ કરવામાં આવી છે.', 'info');
@@ -469,17 +554,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         allMCQs,
         allFormulas,
         allPapers,
+        allSmartChapters,
         badges,
         toast,
         showToast,
         setStudentName,
         toggleRevisedIMP,
         toggleBookmarkFormula,
+        markReaderChapterCompleted,
         recordTestAttempt,
         addCustomIMP,
         addCustomMCQ,
         addCustomFormula,
         addCustomPaper,
+        saveCustomSmartChapter,
         deleteCustomItem,
         updateAdminPasscode,
         importFullBackup,

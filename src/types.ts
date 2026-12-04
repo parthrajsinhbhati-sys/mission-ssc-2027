@@ -2,7 +2,56 @@ export type SubjectId = 'maths' | 'science' | 'social' | 'english';
 
 export type NavTab = 'home' | 'subjects' | 'test' | 'analytics' | 'profile';
 
-export type SubjectSubTab = 'imp' | 'mcq' | 'formulas' | 'notes' | 'model' | 'pyq';
+export type SubjectSubTab = 'reader' | 'imp' | 'mcq' | 'formulas' | 'notes' | 'model' | 'pyq';
+
+export type ReaderTheme = 'light' | 'sepia' | 'dark';
+export type ReaderFontFamily = 'hind' | 'noto';
+
+export interface SmartHighlightBox {
+  title: string;
+  content: string;
+  tone: 'blue' | 'amber';
+}
+
+export interface SmartStepItem {
+  label?: string;
+  detail: string;
+  formula?: string;
+}
+
+export interface SmartWorkedExample {
+  title: string;
+  problem: string;
+  steps: SmartStepItem[];
+  finalAnswer: string;
+}
+
+export interface SmartChapterSection {
+  id: string;
+  title: string;
+  /** Short crisp paragraphs; supports **bold keyword** syntax */
+  paragraphs: string[];
+  highlightBox?: SmartHighlightBox;
+  boardImpPoints?: string[];
+  workedExample?: SmartWorkedExample;
+}
+
+export interface SmartTextbookChapter {
+  id: string;
+  subjectId: SubjectId;
+  chapterId: string;
+  title: string;
+  subtitle: string;
+  estimatedMinutes: number;
+  sections: SmartChapterSection[];
+  quickCheck?: {
+    question: string;
+    options: [string, string, string, string];
+    correctIndex: 0 | 1 | 2 | 3;
+    explanation: string;
+  };
+  isCustom?: boolean;
+}
 
 export interface Chapter {
   id: string;
@@ -114,6 +163,7 @@ export interface CustomContentStore {
   mcqs: MCQQuestion[];
   formulas: FormulaCard[];
   papers: PaperItem[];
+  smartChapters: SmartTextbookChapter[];
 }
 
 export interface StreakData {
@@ -128,6 +178,7 @@ export interface StudentState {
   streak: StreakData;
   revisedQuestionIds: string[];
   bookmarkedFormulaIds: string[];
+  completedReaderChapterIds: string[];
   testHistory: TestAttempt[];
   customContent: CustomContentStore;
   adminPasscode: string;

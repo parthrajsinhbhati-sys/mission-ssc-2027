@@ -10,25 +10,80 @@ import {
   Download,
   Upload,
   KeyRound,
+  BookOpen,
+  Plus,
+  Pencil,
 } from 'lucide-react';
 import { CHAPTERS, SUBJECTS } from '../data/subjects';
 import { useApp } from '../context/AppContext';
-import { SubjectId } from '../types';
+import { SmartChapterSection, SmartTextbookChapter, SubjectId } from '../types';
 
 interface AdminPanelModalProps {
   onClose: () => void;
 }
 
-type AdminTab = 'question' | 'paper' | 'manage';
+type AdminTab = 'question' | 'textbook' | 'paper' | 'manage';
 type QuestionKind = 'imp' | 'mcq' | 'formula';
+
+interface SectionDraft {
+  id: string;
+  title: string;
+  paragraphsText: string;
+  highlightTitle: string;
+  highlightContent: string;
+  highlightTone: 'blue' | 'amber';
+  boardImpText: string;
+  exampleTitle: string;
+  exampleProblem: string;
+  exampleStepsText: string;
+  exampleAnswer: string;
+}
+
+function createEmptySectionDraft(): SectionDraft {
+  return {
+    id: `sec-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    title: '',
+    paragraphsText: '',
+    highlightTitle: '',
+    highlightContent: '',
+    highlightTone: 'blue',
+    boardImpText: '',
+    exampleTitle: '',
+    exampleProblem: '',
+    exampleStepsText: '',
+    exampleAnswer: '',
+  };
+}
+
+function sectionToDraft(sec: SmartChapterSection): SectionDraft {
+  return {
+    id: sec.id,
+    title: sec.title,
+    paragraphsText: sec.paragraphs.join('\n'),
+    highlightTitle: sec.highlightBox?.title || '',
+    highlightContent: sec.highlightBox?.content || '',
+    highlightTone: sec.highlightBox?.tone || 'blue',
+    boardImpText: (sec.boardImpPoints || []).join('\n'),
+    exampleTitle: sec.workedExample?.title || '',
+    exampleProblem: sec.workedExample?.problem || '',
+    exampleStepsText: (sec.workedExample?.steps || [])
+      .map((st) =>
+        [st.label || '', st.detail, st.formula || ''].filter((v, idx) => idx === 1 || v).join(' | ')
+      )
+      .join('\n'),
+    exampleAnswer: sec.workedExample?.finalAnswer || '',
+  };
+}
 
 export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({ onClose }) => {
   const {
     state,
+    allSmartChapters,
     addCustomIMP,
     addCustomMCQ,
     addCustomFormula,
     addCustomPaper,
+    saveCustomSmartChapter,
     deleteCustomItem,
     updateAdminPasscode,
     exportCustomBank,
@@ -82,9 +137,140 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({ onClose }) => 
   const [paperYear, setPaperYear] = useState<number>(2027);
   const [paperUrl, setPaperUrl] = useState('');
 
+  // Smart Textbook Editor State
+  const [tbSubject, setTbSubject] = useState<SubjectId>('maths');
+  const tbSubjectChapters = useMemo(
+    () => CHAPTERS.filter((c) => c.subjectId === tbSubject),
+    [tbSubject]
+  );
+  const [tbChapterId, setTbChapterId] = useState<string>(CHAPTERS[0].id);
+  const activeTbChapterId = tbSubjectChapters.some((c) => c.id === tbChapterId)
+    ? tbChapterId
+    : tbSubjectChapters[0]?.id || '';
+  const [tbEditingId, setTbEditingId] = useState<string | undefined>(undefined);
+  const [tbTitle, setTbTitle] = useState('');
+  const [tbSubtitle, setTbSubtitle] = useState('');
+  const [tbMinutes, setTbMinutes] = useState<number>(8);
+  const [tbSections, setTbSections] = useState<SectionDraft[]>(() => [createEmptySectionDraft()]);
+
   // Settings Passcode State
   const [newPasscode, setNewPasscode] = useState('');
   const bankFileRef = useRef<HTMLInputElement>(null);
+
+  const loadSmartChapterIntoForm = (chapter: SmartTextbookChapter) => {
+    setTbSubject(chapter.subjectId);
+    setTbChapterId(chapter.chapterId);
+    setTbEditingId(chapter.isCustom ? chapter.id : undefined);
+    setTbTitle(chapter.title);
+    setTbSubtitle(chapter.subtitle);
+    setTbMinutes(chapter.estimatedMinutes);
+    setTbSections(
+      chapter.sections.length > 0
+        ? chapter.sections.map(sectionToDraft)
+        : [createEmptySectionDraft()]
+    );
+  };
+
+  const handleLoadExistingForSelectedChapter = () => {
+    const existing = allSmartChapters.find((c) => c.chapterId === activeTbChapterId);
+    if (existing) {
+      loadSmartChapterIntoForm(existing);
+      showToast('હાલનું પ્રકરણ એડિટ કરવા માટે લોડ થઈ ગયું.', 'info');
+    } else {
+      const meta = CHAPTERS.find((c) => c.id === activeTbChapterId);
+      setTbEditingId(undefined);
+      setTbTitle(meta ? `પ્રકરણ ${meta.number}: ${meta.title}` : '');
+      setTbSubtitle(meta?.shortSummary || '');
+      setTbMinutes(8);
+      setTbSections([createEmptySectionDraft()]);
+      showToast('નવા પ્રકરણ માટે ખાલી ફોર્મ તૈયાર છે.', 'info');
+    }
+  };
+
+  const updateSectionDraft = (idx: number, patch: Partial<SectionDraft>) => {
+    setTbSections((prev) => prev.map((sec, i) => (i === idx ? { ...sec, ...patch } : sec)));
+  };
+
+  const handleSaveSmartChapter = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeTbChapterId || !tbTitle.trim()) {
+      showToast('પ્રકરણનું શીર્ષક ફરજિયાત છે.', 'error');
+      return;
+    }
+
+    const builtSections: SmartChapterSection[] = tbSections
+      .filter((s) => s.title.trim() && s.paragraphsText.trim())
+      .map((s) => {
+        const paragraphs = s.paragraphsText
+          .split('\n')
+          .map((l) => l.trim())
+          .filter(Boolean);
+        const boardImpPoints = s.boardImpText
+          .split('\n')
+          .map((l) => l.trim())
+          .filter(Boolean);
+
+        const highlightBox =
+          s.highlightTitle.trim() && s.highlightContent.trim()
+            ? {
+                title: s.highlightTitle.trim(),
+                content: s.highlightContent.trim(),
+                tone: s.highlightTone,
+              }
+            : undefined;
+
+        const parsedSteps = s.exampleStepsText
+          .split('\n')
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .map((line) => {
+            const parts = line.split('|').map((p) => p.trim());
+            if (parts.length >= 3) {
+              return { label: parts[0], detail: parts[1], formula: parts[2] };
+            }
+            if (parts.length === 2) {
+              return { label: parts[0], detail: parts[1] };
+            }
+            return { detail: line };
+          });
+
+        const workedExample =
+          s.exampleProblem.trim() && parsedSteps.length > 0
+            ? {
+                title: s.exampleTitle.trim() || 'સ્ટેપ-બાય-સ્ટેપ ઉદાહરણ',
+                problem: s.exampleProblem.trim(),
+                steps: parsedSteps,
+                finalAnswer: s.exampleAnswer.trim() || 'ઉકેલ પૂર્ણ.',
+              }
+            : undefined;
+
+        return {
+          id: s.id,
+          title: s.title.trim(),
+          paragraphs,
+          highlightBox,
+          boardImpPoints: boardImpPoints.length > 0 ? boardImpPoints : undefined,
+          workedExample,
+        };
+      });
+
+    if (builtSections.length === 0) {
+      showToast('ઓછામાં ઓછો ૧ વિભાગ (શીર્ષક અને સમજૂતી) ભરો.', 'error');
+      return;
+    }
+
+    const existing = allSmartChapters.find((c) => c.chapterId === activeTbChapterId);
+    saveCustomSmartChapter({
+      id: tbEditingId,
+      subjectId: tbSubject,
+      chapterId: activeTbChapterId,
+      title: tbTitle.trim(),
+      subtitle: tbSubtitle.trim(),
+      estimatedMinutes: Math.max(2, Number(tbMinutes) || 8),
+      sections: builtSections,
+      quickCheck: existing?.quickCheck,
+    });
+  };
 
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
@@ -205,7 +391,8 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({ onClose }) => 
     state.customContent.impQuestions.length +
     state.customContent.mcqs.length +
     state.customContent.formulas.length +
-    state.customContent.papers.length;
+    state.customContent.papers.length +
+    state.customContent.smartChapters.length;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-5">
@@ -265,9 +452,10 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({ onClose }) => 
             {/* Admin Tabs */}
             <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl overflow-x-auto no-scrollbar">
               {[
-                { id: 'question' as const, label: 'નવો પ્રશ્ન ઉમેરો', icon: PlusCircle },
-                { id: 'paper' as const, label: 'PDF / પેપર લિંક', icon: FileUp },
-                { id: 'manage' as const, label: `ડેટા મેનેજમેન્ટ (${totalCustomCount})`, icon: Database },
+                { id: 'question' as const, label: 'નવો પ્રશ્ન', icon: PlusCircle },
+                { id: 'textbook' as const, label: 'સ્માર્ટ પાઠ્યપુસ્તક', icon: BookOpen },
+                { id: 'paper' as const, label: 'PDF / પેપર', icon: FileUp },
+                { id: 'manage' as const, label: `મેનેજમેન્ટ (${totalCustomCount})`, icon: Database },
               ].map((t) => {
                 const Icon = t.icon;
                 return (
@@ -526,7 +714,263 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({ onClose }) => 
               </form>
             )}
 
-            {/* TAB 2: Add PDF / Paper Link */}
+            {/* TAB 2: Add / Edit Smart Textbook Chapter */}
+            {tab === 'textbook' && (
+              <form onSubmit={handleSaveSmartChapter} className="space-y-4">
+                <div className="rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <p className="text-xs text-[#1E3A8A] leading-relaxed">
+                    વિષય અને પ્રકરણ પસંદ કરી નવું સ્માર્ટ પાઠ્યપુસ્તક બનાવો અથવા હાલનું પ્રકરણ લોડ કરીને એડિટ કરો.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleLoadExistingForSelectedChapter}
+                    className="min-h-[38px] px-3 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    હાલનું પ્રકરણ લોડ કરો
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-semibold text-[#475569] mb-1">વિષય</label>
+                    <select
+                      value={tbSubject}
+                      onChange={(e) => setTbSubject(e.target.value as SubjectId)}
+                      className="w-full min-h-[42px] rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 text-sm"
+                    >
+                      {SUBJECTS.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#475569] mb-1">પ્રકરણ</label>
+                    <select
+                      value={activeTbChapterId}
+                      onChange={(e) => setTbChapterId(e.target.value)}
+                      className="w-full min-h-[42px] rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 text-sm"
+                    >
+                      {tbSubjectChapters.map((ch) => (
+                        <option key={ch.id} value={ch.id}>
+                          {ch.number}. {ch.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                  <div className="sm:col-span-3">
+                    <label className="block text-xs font-semibold text-[#475569] mb-1">
+                      પાઠ્યપુસ્તક પ્રકરણ શીર્ષક
+                    </label>
+                    <input
+                      type="text"
+                      value={tbTitle}
+                      onChange={(e) => setTbTitle(e.target.value)}
+                      placeholder="દા.ત. પ્રકરણ 2: બહુપદીઓ"
+                      className="w-full min-h-[42px] rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-[#475569] mb-1">
+                      વાંચન સમય (મિનિટ)
+                    </label>
+                    <input
+                      type="number"
+                      min={2}
+                      max={45}
+                      value={tbMinutes}
+                      onChange={(e) => setTbMinutes(Number(e.target.value))}
+                      className="w-full min-h-[42px] rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 text-sm tabular-nums"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#475569] mb-1">
+                    ટૂંકી પ્રસ્તાવના (Subtitle)
+                  </label>
+                  <input
+                    type="text"
+                    value={tbSubtitle}
+                    onChange={(e) => setTbSubtitle(e.target.value)}
+                    placeholder="પ્રકરણમાં આવતા મુખ્ય ટોપિકનો ટૂંકો સાર..."
+                    className="w-full min-h-[42px] rounded-xl border border-slate-200 bg-[#F8FAFC] px-3 text-sm"
+                  />
+                </div>
+
+                {/* Sections Builder */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h4 className="text-xs font-extrabold text-[#0F172A]">
+                      પ્રકરણના વિભાગો ({tbSections.length})
+                    </h4>
+                    <button
+                      type="button"
+                      onClick={() => setTbSections((prev) => [...prev, createEmptySectionDraft()])}
+                      className="min-h-[34px] px-3 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#DBEAFE] text-xs font-bold flex items-center gap-1 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      નવો વિભાગ ઉમેરો
+                    </button>
+                  </div>
+
+                  {tbSections.map((sec, idx) => (
+                    <div
+                      key={sec.id}
+                      className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 space-y-3"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-extrabold text-[#1D4ED8] tabular-nums">
+                          ભાગ {idx + 1}
+                        </span>
+                        {tbSections.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setTbSections((prev) => prev.filter((_, i) => i !== idx))
+                            }
+                            className="text-xs font-bold text-red-600 hover:underline cursor-pointer"
+                          >
+                            દૂર કરો
+                          </button>
+                        )}
+                      </div>
+
+                      <input
+                        type="text"
+                        value={sec.title}
+                        onChange={(e) => updateSectionDraft(idx, { title: e.target.value })}
+                        placeholder="વિભાગનું શીર્ષક (દા.ત. ૧. મુખ્ય વ્યાખ્યા અને સમજૂતી)"
+                        className="w-full min-h-[40px] rounded-xl border border-slate-200 bg-white px-3 text-sm"
+                      />
+
+                      <div>
+                        <label className="block text-[11px] font-semibold text-[#475569] mb-1">
+                          મુખ્ય સમજૂતી ફકરા (દરેક ફકરો નવી લીટીમાં, બોલ્ડ માટે **શબ્દ** વાપરો)
+                        </label>
+                        <textarea
+                          rows={3}
+                          value={sec.paragraphsText}
+                          onChange={(e) =>
+                            updateSectionDraft(idx, { paragraphsText: e.target.value })
+                          }
+                          placeholder="દા.ત. કોઈ પણ **વિભાજ્ય સંખ્યા** ને તેના અવિભાજ્ય અવયવોના ગુણાકાર સ્વરૂપે લખી શકાય..."
+                          className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-sm"
+                        />
+                      </div>
+
+                      {/* Highlight Box (Optional) */}
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input
+                          type="text"
+                          value={sec.highlightTitle}
+                          onChange={(e) =>
+                            updateSectionDraft(idx, { highlightTitle: e.target.value })
+                          }
+                          placeholder="ખાસ યાદ રાખો / વ્યાખ્યા શીર્ષક (વૈકલ્પિક)"
+                          className="sm:col-span-2 min-h-[38px] rounded-xl border border-slate-200 bg-white px-3 text-xs"
+                        />
+                        <select
+                          value={sec.highlightTone}
+                          onChange={(e) =>
+                            updateSectionDraft(idx, {
+                              highlightTone: e.target.value as 'blue' | 'amber',
+                            })
+                          }
+                          className="min-h-[38px] rounded-xl border border-slate-200 bg-white px-2.5 text-xs"
+                        >
+                          <option value="blue">સોફ્ટ બ્લુ બોક્સ</option>
+                          <option value="amber">સોફ્ટ એમ્બર બોક્સ</option>
+                        </select>
+                      </div>
+                      <textarea
+                        rows={2}
+                        value={sec.highlightContent}
+                        onChange={(e) =>
+                          updateSectionDraft(idx, { highlightContent: e.target.value })
+                        }
+                        placeholder="ખાસ યાદ રાખો / વ્યાખ્યાની વિગત (વૈકલ્પિક)..."
+                        className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs"
+                      />
+
+                      {/* Board IMP Points (Optional) */}
+                      <div>
+                        <label className="block text-[11px] font-semibold text-[#C2410C] mb-1">
+                          ⭐ બોર્ડ IMP પોઇન્ટ્સ (વૈકલ્પિક — દરેક મુદ્દો નવી લીટીમાં)
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={sec.boardImpText}
+                          onChange={(e) =>
+                            updateSectionDraft(idx, { boardImpText: e.target.value })
+                          }
+                          placeholder="પરીક્ષામાં વારંવાર પૂછાતી લીટીઓ અહીં લખો..."
+                          className="w-full rounded-xl border border-slate-200 bg-white p-2.5 text-xs"
+                        />
+                      </div>
+
+                      {/* Worked Example (Optional) */}
+                      <details className="rounded-xl border border-slate-200 bg-white p-2.5">
+                        <summary className="text-xs font-bold text-[#334155] cursor-pointer">
+                          સ્ટેપ-બાય-સ્ટેપ ઉદાહરણ ઉમેરો (ગણિત/વિજ્ઞાન માટે વૈકલ્પિક)
+                        </summary>
+                        <div className="mt-2.5 space-y-2">
+                          <input
+                            type="text"
+                            value={sec.exampleTitle}
+                            onChange={(e) =>
+                              updateSectionDraft(idx, { exampleTitle: e.target.value })
+                            }
+                            placeholder="ઉદાહરણ શીર્ષક (દા.ત. સ્ટેપ-બાય-સ્ટેપ ઉદાહરણ)"
+                            className="w-full min-h-[36px] rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 text-xs"
+                          />
+                          <input
+                            type="text"
+                            value={sec.exampleProblem}
+                            onChange={(e) =>
+                              updateSectionDraft(idx, { exampleProblem: e.target.value })
+                            }
+                            placeholder="રકમ / પ્રશ્ન..."
+                            className="w-full min-h-[36px] rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 text-xs"
+                          />
+                          <textarea
+                            rows={3}
+                            value={sec.exampleStepsText}
+                            onChange={(e) =>
+                              updateSectionDraft(idx, { exampleStepsText: e.target.value })
+                            }
+                            placeholder="દરેક સ્ટેપ નવી લીટીમાં (ફોર્મેટ: શીર્ષક | સમજૂતી | સૂત્ર)"
+                            className="w-full rounded-lg border border-slate-200 bg-[#F8FAFC] p-2 text-xs"
+                          />
+                          <input
+                            type="text"
+                            value={sec.exampleAnswer}
+                            onChange={(e) =>
+                              updateSectionDraft(idx, { exampleAnswer: e.target.value })
+                            }
+                            placeholder="અંતિમ જવાબ..."
+                            className="w-full min-h-[36px] rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 text-xs"
+                          />
+                        </div>
+                      </details>
+                    </div>
+                  ))}
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full min-h-[46px] rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-bold cursor-pointer"
+                >
+                  સ્માર્ટ પાઠ્યપુસ્તક પ્રકરણ સાચવો
+                </button>
+              </form>
+            )}
+
+            {/* TAB 3: Add PDF / Paper Link */}
             {tab === 'paper' && (
               <form onSubmit={handleAddPaper} className="space-y-4">
                 <div className="grid grid-cols-2 gap-3">
@@ -617,7 +1061,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({ onClose }) => 
                       કસ્ટમ પ્રશ્નબેંક Export / Import (JSON)
                     </h4>
                     <p className="text-xs text-[#64748B]">
-                      શિક્ષકે ઉમેરેલા બધા પ્રશ્નો અને PDF લિંક્સ JSON ફાઇલમાં શેર કરો અથવા બલ્ક અપલોડ કરો.
+                      શિક્ષકે ઉમેરેલા બધા પ્રશ્નો, PDF લિંક્સ અને સ્માર્ટ પાઠ્યપુસ્તક પ્રકરણો JSON ફાઇલમાં શેર કરો અથવા બલ્ક અપલોડ કરો.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2.5">
@@ -749,6 +1193,43 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({ onClose }) => 
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
+                        </div>
+                      ))}
+
+                      {state.customContent.smartChapters.map((item) => (
+                        <div
+                          key={item.id}
+                          className="rounded-xl border border-slate-200 p-3 flex items-center justify-between gap-3"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-[11px] font-bold text-teal-700">
+                              સ્માર્ટ પાઠ્યપુસ્તક ({item.sections.length} વિભાગો)
+                            </p>
+                            <p className="text-xs font-semibold text-[#0F172A] truncate">
+                              {item.title}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                loadSmartChapterIntoForm(item);
+                                setTab('textbook');
+                              }}
+                              aria-label="એડિટ કરો"
+                              className="min-h-[36px] min-w-[36px] rounded-lg text-[#1D4ED8] hover:bg-[#EFF6FF] flex items-center justify-center cursor-pointer"
+                            >
+                              <Pencil className="w-4 h-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => deleteCustomItem('smartChapters', item.id)}
+                              aria-label="કાઢી નાખો"
+                              className="min-h-[36px] min-w-[36px] rounded-lg text-red-600 hover:bg-red-50 flex items-center justify-center cursor-pointer"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
                         </div>
                       ))}
 

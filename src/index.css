@@ -1,8 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
+  --font-sans: "Noto Sans Gujarati", "Hind Vadodara", system-ui, -apple-system, sans-serif;
+  --font-reader: "Hind Vadodara", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-reader-hind {
+  font-family: "Hind Vadodara", "Noto Sans Gujarati", system-ui, -apple-system, sans-serif;
+}
+
+.font-reader-noto {
+  font-family: "Noto Sans Gujarati", "Hind Vadodara", system-ui, -apple-system, sans-serif;
 }
 
 @layer base {

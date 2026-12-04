@@ -25,6 +25,7 @@ import { useApp } from '../context/AppContext';
 import { ActiveTestConfig, PaperItem, SubjectId, SubjectSubTab } from '../types';
 import { MindMapTree } from './MindMapTree';
 import { PaperPreviewModal } from './PaperPreviewModal';
+import { SmartTextbookReader } from './SmartTextbookReader';
 
 interface SubjectsViewProps {
   selectedSubject: SubjectId;
@@ -33,6 +34,7 @@ interface SubjectsViewProps {
 }
 
 const SUB_TABS: { id: SubjectSubTab; label: string }[] = [
+  { id: 'reader', label: 'સ્માર્ટ પાઠ્યપુસ્તક (Smart Reader)' },
   { id: 'imp', label: 'IMP પ્રશ્નો' },
   { id: 'mcq', label: 'MCQ / OMR ટેસ્ટ' },
   { id: 'formulas', label: 'સૂત્રો અને વન-લાઇનર' },
@@ -69,7 +71,7 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
     toggleBookmarkFormula,
   } = useApp();
 
-  const [activeTab, setActiveTab] = useState<SubjectSubTab>('imp');
+  const [activeTab, setActiveTab] = useState<SubjectSubTab>('reader');
   const [selectedChapterId, setSelectedChapterId] = useState<string>('all');
   const [marksFilter, setMarksFilter] = useState<'all' | 2 | 3 | 4>('all');
   const [expandedIMPIds, setExpandedIMPIds] = useState<string[]>([]);
@@ -257,6 +259,14 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
           })}
         </div>
       </div>
+
+      {/* ================= TAB 0: સ્માર્ટ પાઠ્યપુસ્તક (Smart Reader) ================= */}
+      {activeTab === 'reader' && (
+        <SmartTextbookReader
+          subjectId={selectedSubject}
+          onStartChapterMCQ={(chId) => launchSubjectMCQTest(chId)}
+        />
+      )}
 
       {/* ================= TAB 1: IMP પ્રશ્નો ================= */}
       {activeTab === 'imp' && (
