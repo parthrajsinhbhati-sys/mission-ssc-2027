@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="6"/>
+  <!-- Open Book Icon -->
+  <path d="M128 192c0-18 14-32 32-32h64c18 0 32 14 32 32v144c0-14-14-24-32-24h-64c-18 0-32-14-32-32V192z" fill="#FFFFFF" fill-opacity="0.95"/>
+  <path d="M384 192c0-18-14-32-32-32h-64c-18 0-32 14-32 32v144c0-14 14-24 32-24h64c18 0 32-14 32-32V192z" fill="#EFF6FF"/>
+  <rect x="251" y="180" width="10" height="156" rx="5" fill="#1D4ED8"/>
+  <!-- Graduation Cap Accent -->
+  <polygon points="256,88 352,130 256,172 160,130" fill="#FBBF24"/>
+  <rect x="246" y="130" width="20" height="32" fill="#F59E0B" rx="4"/>
+  <!-- 2027 Banner -->
+  <rect x="156" y="364" width="200" height="56" rx="28" fill="#FFFFFF" fill-opacity="0.16"/>
+  <text x="256" y="403" font-family="sans-serif" font-weight="800" font-size="34" fill="#FFFFFF" text-anchor="middle" letter-spacing="3">SSC 2027</text>
+</svg>

@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "મિશન SSC 2027",
+  "short_name": "SSC 2027",
+  "description": "સરકારી માધ્યમિક શાળા, ભગવાનપરા — GSEB ધોરણ 10 ગુજરાતી માધ્યમ બોર્ડ પરીક્ષા 2027 માટે ઓફલાઇન અભ્યાસ એપ.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#1D4ED8",
+  "background_color": "#F8FAFC",
+  "lang": "gu",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

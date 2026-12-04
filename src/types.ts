@@ -1,0 +1,150 @@
+export type SubjectId = 'maths' | 'science' | 'social' | 'english';
+
+export type NavTab = 'home' | 'subjects' | 'test' | 'analytics' | 'profile';
+
+export type SubjectSubTab = 'imp' | 'mcq' | 'formulas' | 'notes' | 'model' | 'pyq';
+
+export interface Chapter {
+  id: string;
+  subjectId: SubjectId;
+  number: number;
+  title: string;
+  weightageMarks: number;
+  shortSummary: string;
+}
+
+export interface IMPQuestion {
+  id: string;
+  subjectId: SubjectId;
+  chapterId: string;
+  marks: 2 | 3 | 4;
+  question: string;
+  answer: string;
+  boardTag?: string;
+  isCustom?: boolean;
+}
+
+export interface MCQQuestion {
+  id: string;
+  subjectId: SubjectId;
+  chapterId: string;
+  question: string;
+  options: [string, string, string, string];
+  correctIndex: 0 | 1 | 2 | 3;
+  explanation: string;
+  isCustom?: boolean;
+}
+
+export interface FormulaCard {
+  id: string;
+  subjectId: SubjectId;
+  chapterId: string;
+  title: string;
+  formula: string;
+  note: string;
+  isCustom?: boolean;
+}
+
+export interface MindMapNode {
+  id: string;
+  label: string;
+  detail?: string;
+  children?: MindMapNode[];
+}
+
+export interface ChapterNote {
+  chapterId: string;
+  subjectId: SubjectId;
+  bulletPoints: string[];
+  keyTerms: { term: string; meaning: string }[];
+  mindMap: MindMapNode;
+}
+
+export interface PaperSection {
+  sectionName: string; // e.g., "વિભાગ A (હેતુલક્ષી પ્રશ્નો)"
+  marksInfo: string;   // e.g., "24 ગુણ (દરેકનો 1 ગુણ)"
+  questions: string[];
+}
+
+export interface PaperItem {
+  id: string;
+  type: 'model' | 'pyq';
+  subjectId: SubjectId;
+  title: string;
+  year: number;
+  totalMarks: number;
+  durationMinutes: number;
+  pdfUrl?: string;
+  sections?: PaperSection[];
+  isCustom?: boolean;
+}
+
+export interface SubjectInfo {
+  id: SubjectId;
+  name: string;
+  shortName: string;
+  code: string;
+  subtitle: string;
+  tag?: string;
+  accentHex: string;
+  softBgHex: string;
+}
+
+export interface ChapterAttemptStat {
+  chapterId: string;
+  subjectId: SubjectId;
+  total: number;
+  correct: number;
+}
+
+export interface TestAttempt {
+  id: string;
+  dateISO: string;
+  subjectId: SubjectId | 'mixed';
+  title: string;
+  totalQuestions: number;
+  correctCount: number;
+  accuracy: number;
+  durationSeconds: number;
+  chapterStats: ChapterAttemptStat[];
+}
+
+export interface CustomContentStore {
+  impQuestions: IMPQuestion[];
+  mcqs: MCQQuestion[];
+  formulas: FormulaCard[];
+  papers: PaperItem[];
+}
+
+export interface StreakData {
+  current: number;
+  longest: number;
+  lastActiveDate: string; // YYYY-MM-DD
+}
+
+export interface StudentState {
+  studentName: string;
+  xp: number;
+  streak: StreakData;
+  revisedQuestionIds: string[];
+  bookmarkedFormulaIds: string[];
+  testHistory: TestAttempt[];
+  customContent: CustomContentStore;
+  adminPasscode: string;
+}
+
+export interface BadgeItem {
+  id: string;
+  title: string;
+  description: string;
+  unlocked: boolean;
+  progressText: string;
+  iconName: 'trophy' | 'flame' | 'calculator' | 'flask' | 'globe' | 'book' | 'bookmark' | 'award';
+}
+
+export interface ActiveTestConfig {
+  title: string;
+  subjectId: SubjectId | 'mixed';
+  questions: MCQQuestion[];
+  timeLimitMinutes: number;
+}

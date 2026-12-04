@@ -1,0 +1,6 @@
+{
+  "name": "મિશન SSC 2027",
+  "description": "સરકારી માધ્યમિક શાળા, ભગવાનપરા — GSEB ધોરણ 10 ગુજરાતી માધ્યમ (બોર્ડ પરીક્ષા 2027) માટે સંપૂર્ણ ઓફલાઇન PWA અભ્યાસ એપ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
