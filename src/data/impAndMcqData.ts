@@ -103,11 +103,139 @@ export const INITIAL_IMP_QUESTIONS: IMPQuestion[] = [
     answer:
       'અહીં a = 8, d = 3 − 8 = −5, n = 22.\nસૂત્ર: Sₙ = (n/2)[2a + (n − 1)d]\n⇒ S₂₂ = (22/2)[2(8) + 21(−5)]\n⇒ S₂₂ = 11 × [16 − 105] = 11 × (−89) = −979.',
   },
-  // Ch 6: આંકડાશાસ્ત્ર
+  // Ch 6: ત્રિકોણ
   {
     id: 'imp-m6-1',
     subjectId: 'maths',
     chapterId: 'm-ch6',
+    marks: 4,
+    boardTag: 'બોર્ડ પ્રમેય IMP',
+    question: 'સમપ્રમાણતાનું મૂળભૂત પ્રમેય (થેલ્સનું પ્રમેય) લખો: જો ત્રિકોણની કોઈ એક બાજુને સમાંતર દોરેલી રેખા બાકીની બે બાજુઓને ભિન્ન બિંદુઓમાં છેદે, તો તે બાજુઓ પર કપાતા રેખાખંડો સમપ્રમાણમાં હોય છે — સાબિત કરો.',
+    answer:
+      'પક્ષ: △ABC માં DE ∥ BC છે જે AB ને D માં અને AC ને E માં છેદે છે.\nસાધ્ય: AD / DB = AE / EC.\nરચના: BE અને CD જોડો. DM ⊥ AC અને EN ⊥ AB દોરો.\nસાબિતી:\n• ar(△ADE) / ar(△BDE) = (½ × AD × EN) / (½ × DB × EN) = AD / DB.\n• ar(△ADE) / ar(△DEC) = (½ × AE × DM) / (½ × EC × DM) = AE / EC.\n• △BDE અને △DEC એક જ પાયા DE પર અને સમાંતર રેખાઓ DE તથા BC વચ્ચે આવેલા હોવાથી ar(△BDE) = ar(△DEC).\n• તેથી AD / DB = AE / EC.',
+  },
+  {
+    id: 'imp-m6-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 2,
+    question: '△ABC માં DE ∥ BC છે. જો AD = 1.5 cm, DB = 3 cm અને AE = 1 cm હોય, તો EC શોધો.',
+    answer:
+      'સમપ્રમાણતાના મૂળભૂત પ્રમેય મુજબ: AD / DB = AE / EC\n⇒ 1.5 / 3 = 1 / EC\n⇒ 1 / 2 = 1 / EC\n⇒ EC = 2 cm.',
+  },
+  // Ch 7: યામ ભૂમિતિ
+  {
+    id: 'imp-m7-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch7',
+    marks: 2,
+    boardTag: 'માર્ચ 2025 IMP',
+    question: 'બિંદુઓ A(2, 3) અને B(4, 1) વચ્ચેનું અંતર શોધો.',
+    answer:
+      'અંતર સૂત્ર: AB = √[(x₂ − x₁)² + (y₂ − y₁)²]\n⇒ AB = √[(4 − 2)² + (1 − 3)²]\n⇒ AB = √[(2)² + (−2)²] = √(4 + 4) = √8 = 2√2 એકમ.',
+  },
+  {
+    id: 'imp-m7-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch7',
+    marks: 2,
+    isExtra: true,
+    boardTag: 'વધારાના પ્રેક્ટિસ (Extra)',
+    question: 'બિંદુઓ (−1, 7) અને (4, −3) ને જોડતા રેખાખંડનું 2 : 3 ગુણોત્તરમાં વિભાજન કરતાં બિંદુના યામ શોધો.',
+    answer:
+      'વિભાજન સૂત્ર: P(x, y) = ((m₁x₂ + m₂x₁)/(m₁ + m₂), (m₁y₂ + m₂y₁)/(m₁ + m₂))\nઅહીં m₁ = 2, m₂ = 3, (x₁, y₁) = (−1, 7), (x₂, y₂) = (4, −3).\n• x = (2×4 + 3×(−1)) / (2 + 3) = (8 − 3)/5 = 5/5 = 1.\n• y = (2×(−3) + 3×7) / (2 + 3) = (−6 + 21)/5 = 15/5 = 3.\nતેથી માંગેલ બિંદુ P(1, 3) છે.',
+  },
+  // Ch 8: ત્રિકોણમિતિનો પરિચય
+  {
+    id: 'imp-m8-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 2,
+    boardTag: 'માર્ચ 2024 IMP',
+    question: 'કિંમત શોધો: sin 60° · cos 30° + sin 30° · cos 60°.',
+    answer:
+      'sin 60° = √3/2, cos 30° = √3/2, sin 30° = 1/2, cos 60° = 1/2.\n⇒ (√3/2)(√3/2) + (1/2)(1/2)\n= 3/4 + 1/4 = 4/4 = 1.',
+  },
+  {
+    id: 'imp-m8-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 2,
+    isExtra: true,
+    boardTag: 'વધારાના પ્રેક્ટિસ (Extra)',
+    question: 'જો sin A = 3/4 હોય, તો cos A અને tan A ની ગણતરી કરો.',
+    answer:
+      'કાટકોણ △ABC માં ∠B = 90° લો. sin A = BC / AC = 3/4 ⇒ BC = 3k, AC = 4k.\nપાયથાગોરસ મુજબ: AB = √(AC² − BC²) = √(16k² − 9k²) = √7 k.\n• cos A = AB / AC = √7 / 4.\n• tan A = BC / AB = 3 / √7.',
+  },
+  // Ch 9: ત્રિકોણમિતિના ઉપયોગો
+  {
+    id: 'imp-m9-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch9',
+    marks: 2,
+    question: 'જમીન પરના એક બિંદુથી ટાવરના પાયાનું અંતર 30 m છે. ટાવરની ટોચનો ઉત્સેધકોણ 30° હોય, તો ટાવરની ઊંચાઈ શોધો.',
+    answer:
+      'ધારો કે ટાવરની ઊંચાઈ AB = h અને અંતર BC = 30 m, ∠C = 30°.\ntan 30° = AB / BC\n⇒ 1 / √3 = h / 30\n⇒ h = 30 / √3 = 10√3 m.',
+  },
+  // Ch 10: વર્તુળ
+  {
+    id: 'imp-m10-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch10',
+    marks: 3,
+    boardTag: 'બોર્ડ પ્રમેય IMP',
+    question: 'સાબિત કરો કે વર્તુળની બહારના બિંદુમાંથી વર્તુળને દોરેલા સ્પર્શકોની લંબાઈ સમાન હોય છે.',
+    answer:
+      'પક્ષ: O કેન્દ્રવાળા વર્તુળની બહારના બિંદુ P માંથી PQ અને PR બે સ્પર્શકો દોરેલા છે.\nસાધ્ય: PQ = PR.\nસાબિતી: OQ, OR અને OP જોડો.\n△OQP અને △ORP માં:\n• ∠OQP = ∠ORP = 90° (ત્રિજ્યા ⊥ સ્પર્શક)\n• OQ = OR (એક જ વર્તુળની ત્રિજ્યાઓ)\n• OP = OP (સામાન્ય કર્ણ)\nતેથી કાકબા (RHS) શરત મુજબ △OQP ≅ △ORP ⇒ PQ = PR.',
+  },
+  {
+    id: 'imp-m10-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch10',
+    marks: 2,
+    isExtra: true,
+    boardTag: 'વધારાના પ્રેક્ટિસ (Extra)',
+    question: '5 cm ત્રિજ્યાવાળા વર્તુળના કોઈ બિંદુ P આગળ દોરેલો સ્પર્શક PQ કેન્દ્ર O માંથી પસાર થતી રેખાને Q બિંદુએ છેદે છે. જો OQ = 12 cm હોય, તો PQ ની લંબાઈ શોધો.',
+    answer:
+      'અહીં OP ⊥ PQ હોવાથી △OPQ કાટકોણ ત્રિકોણ છે.\nપાયથાગોરસ મુજબ: OQ² = OP² + PQ²\n⇒ 12² = 5² + PQ²\n⇒ 144 = 25 + PQ²\n⇒ PQ² = 119 ⇒ PQ = √119 cm.',
+  },
+  // Ch 11: વર્તુળ સંબંધિત ક્ષેત્રફળ
+  {
+    id: 'imp-m11-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch11',
+    marks: 2,
+    question: '6 cm ત્રિજ્યાવાળા વર્તુળના વૃતાંશનો ખૂણો 60° હોય, તો તે વૃતાંશનું ક્ષેત્રફળ શોધો. (π = 22/7 લો)',
+    answer:
+      'અહીં r = 6 cm, θ = 60°.\nવૃતાંશનું ક્ષેત્રફળ = (θ / 360°) × πr²\n= (60 / 360) × (22/7) × 6 × 6\n= (1/6) × (22/7) × 36 = 132 / 7 cm².',
+  },
+  // Ch 12: પૃષ્ઠફળ અને ઘનફળ
+  {
+    id: 'imp-m12-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch12',
+    marks: 3,
+    boardTag: 'માર્ચ 2025 IMP',
+    question: 'દરેકનું ઘનફળ 64 cm³ હોય તેવા બે ઘનને સામસામે જોડવાથી બનતા લંબઘનનું પૃષ્ઠફળ શોધો.',
+    answer:
+      'દરેક ઘનનું ઘનફળ a³ = 64 ⇒ બાજુ a = 4 cm.\nબે ઘનને જોડતાં બનતા લંબઘનની લંબાઈ l = 4 + 4 = 8 cm, પહોળાઈ b = 4 cm, ઊંચાઈ h = 4 cm.\nલંબઘનનું પૃષ્ઠફળ = 2(lb + bh + hl)\n= 2(8×4 + 4×4 + 4×8) = 2(32 + 16 + 32) = 2 × 80 = 160 cm².',
+  },
+  {
+    id: 'imp-m12-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch12',
+    marks: 3,
+    isExtra: true,
+    boardTag: 'વધારાના પ્રેક્ટિસ (Extra)',
+    question: 'એક નળાકારની ત્રિજ્યા 7 cm અને ઊંચાઈ 10 cm હોય, તો તેની વક્રસપાટીનું ક્ષેત્રફળ અને ઘનફળ શોધો.',
+    answer:
+      'અહીં r = 7 cm, h = 10 cm, π = 22/7.\n• વક્રસપાટીનું ક્ષેત્રફળ = 2πrh = 2 × (22/7) × 7 × 10 = 440 cm².\n• ઘનફળ = πr²h = (22/7) × 7 × 7 × 10 = 1540 cm³.',
+  },
+  // Ch 13: આંકડાશાસ્ત્ર
+  {
+    id: 'imp-m13-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch13',
     marks: 4,
     boardTag: '100% IMP (4 ગુણ)',
     question: 'વર્ગીકૃત માહિતીનો બહુલક શોધવાનું સૂત્ર લખી તેના દરેક પદનો અર્થ સ્પષ્ટ કરો અને Z = 3M − 2x̄ નો ઉપયોગ કરી મધ્યસ્થ શોધો જ્યારે મધ્યક 20 અને બહુલક 26 હોય.',
@@ -115,34 +243,56 @@ export const INITIAL_IMP_QUESTIONS: IMPQuestion[] = [
       'બહુલક સૂત્ર: Z = l + [(f₁ − f₀) / (2f₁ − f₀ − f₂)] × h\n• l = બહુલક વર્ગની અધઃસીમા, h = વર્ગલંબાઈ, f₁ = બહુલક વર્ગની આવૃત્તિ, f₀ = આગળના વર્ગની આવૃત્તિ, f₂ = પાછળના વર્ગની આવૃત્તિ.\n\nઆપેલ છે: x̄ = 20, Z = 26.\nસૂત્ર: Z = 3M − 2x̄\n⇒ 26 = 3M − 2(20)\n⇒ 3M = 26 + 40 = 66 ⇒ M = 22.',
   },
   {
-    id: 'imp-m6-2',
+    id: 'imp-m13-2',
     subjectId: 'maths',
-    chapterId: 'm-ch6',
+    chapterId: 'm-ch13',
     marks: 4,
     boardTag: 'માર્ચ 2026 IMP',
     question: 'જો નીચેના આવૃત્તિ વિતરણનો મધ્યક 18 હોય, તો ખૂટતી આવૃત્તિ f શોધો: વર્ગ [11-13: 7, 13-15: 6, 15-17: 9, 17-19: 13, 19-21: f, 21-23: 5, 23-25: 4].',
     answer:
       'મધ્યકિંમત (xᵢ): 12, 14, 16, 18, 20, 22, 24.\nΣfᵢ = 44 + f અને Σfᵢxᵢ = 752 + 20f.\nમધ્યક x̄ = Σfᵢxᵢ / Σfᵢ\n⇒ 18 = (752 + 20f) / (44 + f)\n⇒ 792 + 18f = 752 + 20f\n⇒ 40 = 2f ⇒ f = 20.',
   },
-  // Ch 7: સંભાવના
   {
-    id: 'imp-m7-1',
+    id: 'imp-m13-3',
     subjectId: 'maths',
-    chapterId: 'm-ch7',
+    chapterId: 'm-ch13',
+    marks: 3,
+    isExtra: true,
+    boardTag: 'વધારાના પ્રેક્ટિસ (Extra)',
+    question: 'જો કોઈ માહિતી માટે મધ્યક x̄ = 25 અને મધ્યસ્થ M = 27 હોય, તો આનુભાવિક સૂત્રથી બહુલક Z શોધો.',
+    answer:
+      'આનુભાવિક સૂત્ર: Z = 3M − 2x̄\n⇒ Z = 3(27) − 2(25)\n⇒ Z = 81 − 50 = 31.',
+  },
+  // Ch 14: સંભાવના
+  {
+    id: 'imp-m14-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch14',
     marks: 2,
     question: 'એક પાસાને એક વખત ઉછાળવામાં આવે છે. (1) અવિભાજ્ય સંખ્યા મળે અને (2) 2 અને 6 વચ્ચેની સંખ્યા મળે તેની સંભાવના શોધો.',
     answer:
       'કુલ પરિણામો = 6 {1, 2, 3, 4, 5, 6}.\n(1) અવિભાજ્ય સંખ્યાઓ = {2, 3, 5} (3 પરિણામ) ⇒ P(A) = 3/6 = 1/2.\n(2) 2 અને 6 વચ્ચેની સંખ્યાઓ = {3, 4, 5} (3 પરિણામ) ⇒ P(B) = 3/6 = 1/2.',
   },
   {
-    id: 'imp-m7-2',
+    id: 'imp-m14-2',
     subjectId: 'maths',
-    chapterId: 'm-ch7',
+    chapterId: 'm-ch14',
     marks: 3,
     boardTag: 'માર્ચ 2025 IMP',
     question: 'એક થેલામાં 3 લાલ અને 5 કાળા દડા છે. થેલામાંથી એક દડો યાદચ્છિક રીતે કાઢવામાં આવે છે. તે દડો (1) લાલ હોય (2) લાલ ન હોય તેની સંભાવના શોધો.',
     answer:
       'કુલ દડા = 3 + 5 = 8.\n(1) લાલ દડો હોવાની સંભાવના P(R) = 3/8.\n(2) લાલ ન હોવાની સંભાવના P(R̄) = 1 − P(R) = 1 − 3/8 = 5/8.',
+  },
+  {
+    id: 'imp-m14-3',
+    subjectId: 'maths',
+    chapterId: 'm-ch14',
+    marks: 3,
+    isExtra: true,
+    boardTag: 'વધારાના પ્રેક્ટિસ (Extra)',
+    question: 'સરખી રીતે ચીપેલા 52 પત્તાંની થોકડીમાંથી એક પત્તું યાદચ્છિક રીતે કાઢવામાં આવે છે. તે (1) લાલ રંગનો રાજા હોય (2) મુખમુદ્રાવાળું પત્તું હોય તેની સંભાવના શોધો.',
+    answer:
+      'કુલ પરિણામો = 52.\n(1) લાલ રંગના રાજા = 2 (લાલ અને ચોકટ) ⇒ P(A) = 2/52 = 1/26.\n(2) કુલ મુખમુદ્રાવાળાં પત્તાં (રાજા, રાણી, ગુલામ) = 12 ⇒ P(B) = 12/52 = 3/13.',
   },
 
   // ======================== વિજ્ઞાન ========================
@@ -241,6 +391,28 @@ export const INITIAL_IMP_QUESTIONS: IMPQuestion[] = [
     answer:
       '1. સમાંતર જોડાણમાં દરેક ઉપકરણને પૂરો 220V નો વોલ્ટેજ મળે છે.\n2. દરેક ઉપકરણ માટે અલગ સ્વિચ રાખી શકાય છે.\n3. જો એક ઉપકરણ બંધ પડે કે બળી જાય તો બાકીના ઉપકરણો ચાલુ રહે છે.\n4. સમાંતર જોડાણમાં પરિપથનો કુલ સમતુલ્ય અવરોધ ઘટે છે, જેથી પૂરતો પ્રવાહ વહી શકે.',
   },
+  {
+    id: 'imp-s-extra-1',
+    subjectId: 'science',
+    chapterId: 's-ch2',
+    marks: 2,
+    isExtra: true,
+    boardTag: 'વધારાના પ્રેક્ટિસ (Extra)',
+    question: 'પ્લાસ્ટર ઑફ પેરિસ (POP) ને ભેજમુક્ત પાત્રમાં શા માટે સંગ્રહવામાં આવે છે? રાસાયણિક સમીકરણ સહિત સમજાવો.',
+    answer:
+      'પ્લાસ્ટર ઑફ પેરિસ (CaSO₄·½H₂O) ભેજ (પાણી) સાથે પ્રક્રિયા કરી સખત ઘન પદાર્થ જિપ્સમ (CaSO₄·2H₂O) માં ફેરવાઈ જાય છે અને નકામું બની જાય છે.\nસમીકરણ: CaSO₄·½H₂O + 1½H₂O → CaSO₄·2H₂O (જિપ્સમ).',
+  },
+  {
+    id: 'imp-s-extra-2',
+    subjectId: 'science',
+    chapterId: 's-ch5',
+    marks: 3,
+    isExtra: true,
+    boardTag: 'વધારાના પ્રેક્ટિસ (Extra)',
+    question: 'જૂલનો તાપીય નિયમ લખો અને વિદ્યુત ઇસ્ત્રી તથા ટોસ્ટરના તાર શુદ્ધ ધાતુના બદલે મિશ્રધાતુના કેમ બનાવવામાં આવે છે તે જણાવો.',
+    answer:
+      'જૂલનો તાપીય નિયમ: અવરોધકમાં ઉત્પન્ન થતી ઊષ્મા H = I²Rt (વિદ્યુતપ્રવાહના વર્ગ, અવરોધ અને સમયના સમપ્રમાણમાં હોય છે).\nમિશ્રધાતુઓની અવરોધકતા શુદ્ધ ધાતુ કરતાં વધુ હોય છે અને તે ઊંચા તાપમાને જલદી ઑક્સિડાઇઝ (બળી) થતી નથી, તેથી તે હીટિંગ ઉપકરણોમાં વપરાય છે.',
+  },
 
   // ======================== સામાજિક વિજ્ઞાન ========================
   {
@@ -319,6 +491,28 @@ export const INITIAL_IMP_QUESTIONS: IMPQuestion[] = [
     answer:
       'જે આર્થિક પદ્ધતિમાં જાહેર ક્ષેત્ર (સરકારી) અને ખાનગી ક્ષેત્રનું સહઅસ્તિત્વ હોય તેને મિશ્ર અર્થતંત્ર કહે છે (દા.ત. ભારત, ફ્રાન્સ).\n• સંરક્ષણ, રેલવે જેવા ભારે ઉદ્યોગો સરકાર હસ્તક અને ખેતી-વેપાર ખાનગી ક્ષેત્ર હસ્તક હોય છે.\n• બજારમાં સરકારનું નિયંત્રણ હોય છે જેથી ગ્રાહકનું શોષણ અટકે.',
   },
+  {
+    id: 'imp-ss-extra-1',
+    subjectId: 'social',
+    chapterId: 'ss-ch1',
+    marks: 2,
+    isExtra: true,
+    boardTag: 'વધારાના પ્રેક્ટિસ (Extra)',
+    question: 'ભારતના બંધારણની કલમ 51(ક) માં સાંસ્કૃતિક વારસાના જતન માટે નાગરિકોની કઈ ફરજો દર્શાવવામાં આવી છે?',
+    answer:
+      '1. આપણી સમન્વય પામેલી સંસ્કૃતિના સમૃદ્ધ વારસાનું મૂલ્ય સમજી તેની જાળવણી કરવી.\n2. જંગલો, તળાવો, નદીઓ અને વન્યપશુ-પક્ષીઓ સહિત કુદરતી પર્યાવરણનું જતન કરવું.\n3. જાહેર મિલકતોનું રક્ષણ કરવું અને હિંસાનો ત્યાગ કરવો.',
+  },
+  {
+    id: 'imp-ss-extra-2',
+    subjectId: 'social',
+    chapterId: 'ss-ch3',
+    marks: 3,
+    isExtra: true,
+    boardTag: 'વધારાના પ્રેક્ટિસ (Extra)',
+    question: 'સજીવ ખેતી (Organic Farming) એટલે શું? તેના મુખ્ય ફાયદા જણાવો.',
+    answer:
+      'જે ખેતીમાં રાસાયણિક ખાતરો અને જંતુનાશકોને બદલે છાણિયું ખાતર, અળસિયાનું ખાતર અને ગોમૂત્ર-લીમડાના દ્રાવણનો ઉપયોગ થાય તેને સજીવ ખેતી કહે છે.\nફાયદા: જમીનની ફળદ્રુપતા જળવાય છે, પાક પોષણયુક્ત અને રસાયણમુક્ત બને છે તથા ખેડૂતોને સારું આર્થિક વળતર મળે છે.',
+  },
 
   // ======================== અંગ્રેજી (Second Language) ========================
   {
@@ -377,6 +571,28 @@ export const INITIAL_IMP_QUESTIONS: IMPQuestion[] = [
     question: 'Indirect Speech માં ફેરવો: Teacher said to Riya, "Have you revised Maths formulas today?"',
     answer:
       'Teacher asked Riya if (whether) she had revised Maths formulas that day.\n(નિયમ: પ્રશ્નાર્થ વાક્યમાં said to → asked, સહાયકારી પ્રશ્નમાં if/whether, Have → had અને today → that day).',
+  },
+  {
+    id: 'imp-e-extra-1',
+    subjectId: 'english',
+    chapterId: 'e-ch1',
+    marks: 3,
+    isExtra: true,
+    boardTag: 'વધારાના પ્રેક્ટિસ (Extra)',
+    question: 'Write a Short Note on: "Palakkad’s District Public Library and Women Empowerment".',
+    answer:
+      '• Palakkad’s District Library in Kerala was set up in September 2013 and quickly became a centre for information, knowledge, and cultural activities.\n• A third of its thousand members are women.\n• The library launched a separate Women’s Unit in February 2014 to give women safe space for reading, workshops, and discussions.\n• It helped women manage family conflicts, legal disputes, and professional skills, empowering them through reading.',
+  },
+  {
+    id: 'imp-e-extra-2',
+    subjectId: 'english',
+    chapterId: 'e-ch3',
+    marks: 2,
+    isExtra: true,
+    boardTag: 'વધારાના પ્રેક્ટિસ (Extra)',
+    question: 'Change the Voice (Passive Voice માં ફેરવો): (1) The villagers built a railway station. (2) Ram Singh cleans the lawn every morning.',
+    answer:
+      '(1) A railway station was built by the villagers.\n(2) The lawn is cleaned by Ram Singh every morning.',
   },
 ];
 
@@ -517,55 +733,190 @@ export const INITIAL_MCQS: MCQQuestion[] = [
     correctIndex: 1,
     explanation: 'a₅ = a + 4d = 5 + 4(3) = 17.',
   },
+  // Ch 6: ત્રિકોણ
   {
     id: 'mcq-m6-1',
     subjectId: 'maths',
     chapterId: 'm-ch6',
+    question: 'તમામ સમબાજુ ત્રિકોણો હંમેશા ____ હોય છે.',
+    options: ['એકરૂપ', 'સમરૂપ', 'કાટકોણ', 'સમદ્વિબાજુ નહીં'],
+    correctIndex: 1,
+    explanation: 'દરેક સમબાજુ ત્રિકોણના ખૂણા 60° હોય છે, તેથી તે હંમેશા સમરૂપ હોય છે.',
+  },
+  {
+    id: 'mcq-m6-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    question: '△ABC માં DE ∥ BC હોય અને AD = 2, DB = 4, AE = 3 હોય, તો EC = ____.',
+    options: ['4', '5', '6', '8'],
+    correctIndex: 2,
+    explanation: 'AD/DB = AE/EC ⇒ 2/4 = 3/EC ⇒ EC = 6.',
+  },
+  // Ch 7: યામ ભૂમિતિ
+  {
+    id: 'mcq-m7-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch7',
+    question: 'બિંદુ P(3, 4) નું ઊગમબિંદુ (0, 0) થી અંતર કેટલું થાય?',
+    options: ['3', '4', '5', '7'],
+    correctIndex: 2,
+    explanation: 'd = √(3² + 4²) = √(9 + 16) = √25 = 5.',
+  },
+  {
+    id: 'mcq-m7-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch7',
+    question: 'બિંદુ (2, 6) અને (4, 8) ને જોડતા રેખાખંડનું મધ્યબિંદુ કયું છે?',
+    options: ['(3, 7)', '(6, 14)', '(2, 2)', '(3, 6)'],
+    correctIndex: 0,
+    explanation: 'મધ્યબિંદુ = ((2+4)/2, (6+8)/2) = (3, 7).',
+  },
+  // Ch 8: ત્રિકોણમિતિનો પરિચય
+  {
+    id: 'mcq-m8-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    question: 'sin² 45° + cos² 45° ની કિંમત કેટલી થાય?',
+    options: ['0', '1', '1/2', '2'],
+    correctIndex: 1,
+    explanation: 'નિત્યસમ sin²θ + cos²θ = 1 મુજબ કિંમત 1 થાય.',
+  },
+  {
+    id: 'mcq-m8-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    question: '9 sec² A − 9 tan² A = ____.',
+    options: ['1', '9', '8', '0'],
+    correctIndex: 1,
+    explanation: '9(sec² A − tan² A) = 9 × 1 = 9.',
+  },
+  // Ch 9: ત્રિકોણમિતિના ઉપયોગો
+  {
+    id: 'mcq-m9-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch9',
+    question: 'જ્યારે કોઈ ટાવરની ઊંચાઈ અને તેના પડછાયાની લંબાઈ સમાન હોય, ત્યારે સૂર્યનો ઉત્સેધકોણ ____ થાય.',
+    options: ['30°', '45°', '60°', '90°'],
+    correctIndex: 1,
+    explanation: 'tan θ = ઊંચાઈ / પડછાયો = 1 ⇒ θ = 45°.',
+  },
+  {
+    id: 'mcq-m9-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch9',
+    question: 'નિરીક્ષકની આંખથી ઉપરની તરફ આવેલી વસ્તુ જોતાં સમક્ષિતિજ કિરણ સાથે બનતા ખૂણાને શું કહે છે?',
+    options: ['અવસેધકોણ', 'ઉત્સેધકોણ', 'કાટકોણ', 'સરળકોણ'],
+    correctIndex: 1,
+    explanation: 'ઉપરની વસ્તુ જોતાં બનતા ખૂણાને ઉત્સેધકોણ કહે છે.',
+  },
+  // Ch 10: વર્તુળ
+  {
+    id: 'mcq-m10-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch10',
+    question: 'વર્તુળને વધુમાં વધુ કેટલા સમાંતર સ્પર્શકો હોઈ શકે?',
+    options: ['1', '2', '4', 'અનંત'],
+    correctIndex: 1,
+    explanation: 'કોઈ એક દિશામાં વર્તુળને વધુમાં વધુ બે જ સમાંતર સ્પર્શકો હોઈ શકે.',
+  },
+  {
+    id: 'mcq-m10-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch10',
+    question: 'વર્તુળની બહારના બિંદુમાંથી વર્તુળને વધુમાં વધુ કેટલા સ્પર્શકો દોરી શકાય?',
+    options: ['0', '1', '2', 'અનંત'],
+    correctIndex: 2,
+    explanation: 'વર્તુળની બહારના બિંદુમાંથી બરાબર 2 સમાન લંબાઈના સ્પર્શકો દોરી શકાય.',
+  },
+  // Ch 11: વર્તુળ સંબંધિત ક્ષેત્રફળ
+  {
+    id: 'mcq-m11-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch11',
+    question: 'જો વર્તુળની પરિમિતિ (પરિઘ) અને ક્ષેત્રફળ સંખ્યાત્મક રીતે સમાન હોય, તો વર્તુળની ત્રિજ્યા ____ એકમ થાય.',
+    options: ['2', 'π', '4', '7'],
+    correctIndex: 0,
+    explanation: '2πr = πr² ⇒ r = 2 એકમ.',
+  },
+  {
+    id: 'mcq-m11-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch11',
+    question: 'r ત્રિજ્યાવાળા વર્તુળના θ ખૂણાવાળા વૃતાંશની ચાપની લંબાઈનું સૂત્ર કયું છે?',
+    options: ['(θ/360) × πr²', '(θ/360) × 2πr', '(θ/180) × 2πr', '2πr'],
+    correctIndex: 1,
+    explanation: 'ચાપની લંબાઈ = (θ/360°) × 2πr.',
+  },
+  // Ch 12: પૃષ્ઠફળ અને ઘનફળ
+  {
+    id: 'mcq-m12-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch12',
+    question: 'r ત્રિજ્યા અને h ઊંચાઈ ધરાવતા શંકુના ઘનફળનું સૂત્ર કયું છે?',
+    options: ['πr²h', '⅓ πr²h', '⅔ πr³', '4πr²'],
+    correctIndex: 1,
+    explanation: 'શંકુનું ઘનફળ નળાકારના ઘનફળનો ત્રીજો ભાગ એટલે કે ⅓ πr²h હોય છે.',
+  },
+  {
+    id: 'mcq-m12-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch12',
+    question: 'નક્કર અર્ધગોલકનું કુલ પૃષ્ઠફળ કેટલું થાય?',
+    options: ['2πr²', '3πr²', '4πr²', 'πr²'],
+    correctIndex: 1,
+    explanation: 'વક્રસપાટી (2πr²) + પાયાનું વર્તુળ (πr²) = 3πr².',
+  },
+  // Ch 13: આંકડાશાસ્ત્ર
+  {
+    id: 'mcq-m13-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch13',
     question: 'મધ્યક (x̄), મધ્યસ્થ (M) અને બહુલક (Z) વચ્ચેનો સાચો સંબંધ કયો છે?',
     options: ['Z = 3M − 2x̄', 'Z = 2M − 3x̄', 'M = 3Z − 2x̄', 'x̄ = 3M − 2Z'],
     correctIndex: 0,
     explanation: 'આંકડાશાસ્ત્રનું મૂળભૂત સૂત્ર: બહુલક Z = 3M − 2x̄.',
   },
   {
-    id: 'mcq-m6-2',
+    id: 'mcq-m13-2',
     subjectId: 'maths',
-    chapterId: 'm-ch6',
+    chapterId: 'm-ch13',
     question: 'અવલોકનો 5, 7, 7, 8, 7, 9, 10 નો બહુલક કેટલો થાય?',
     options: ['5', '7', '8', '9'],
     correctIndex: 1,
     explanation: 'અવલોકન 7 સૌથી વધુ (3 વખત) આવે છે, તેથી બહુલક 7 છે.',
   },
   {
-    id: 'mcq-m6-3',
+    id: 'mcq-m13-3',
     subjectId: 'maths',
-    chapterId: 'm-ch6',
+    chapterId: 'm-ch13',
     question: 'વર્ગ 20–30 ની મધ્યકિંમત કેટલી થાય?',
     options: ['20', '25', '30', '50'],
     correctIndex: 1,
     explanation: 'મધ્યકિંમત = (20 + 30) / 2 = 25.',
   },
+  // Ch 14: સંભાવના
   {
-    id: 'mcq-m7-1',
+    id: 'mcq-m14-1',
     subjectId: 'maths',
-    chapterId: 'm-ch7',
+    chapterId: 'm-ch14',
     question: 'જો P(E) = 0.05 હોય, તો “E નહીં” ની સંભાવના P(Ē) કેટલી થાય?',
     options: ['0.95', '0.50', '0.05', '1.05'],
     correctIndex: 0,
     explanation: 'P(Ē) = 1 − P(E) = 1 − 0.05 = 0.95.',
   },
   {
-    id: 'mcq-m7-2',
+    id: 'mcq-m14-2',
     subjectId: 'maths',
-    chapterId: 'm-ch7',
+    chapterId: 'm-ch14',
     question: 'ચોક્કસ ઘટનાની સંભાવના હંમેશા કેટલી હોય છે?',
     options: ['0', '0.5', '1', 'અનંત'],
     correctIndex: 2,
     explanation: 'ચોક્કસ ઘટનાની સંભાવના 1 અને અશક્ય ઘટનાની સંભાવના 0 હોય છે.',
   },
   {
-    id: 'mcq-m7-3',
+    id: 'mcq-m14-3',
     subjectId: 'maths',
-    chapterId: 'm-ch7',
+    chapterId: 'm-ch14',
     question: 'નીચેનામાંથી કઈ સંખ્યા કોઈ ઘટનાની સંભાવના ન હોઈ શકે?',
     options: ['2/3', '−1.5', '15%', '0.7'],
     correctIndex: 1,

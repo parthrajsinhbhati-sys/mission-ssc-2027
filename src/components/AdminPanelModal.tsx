@@ -115,6 +115,7 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({ onClose }) => 
   const [impQ, setImpQ] = useState('');
   const [impA, setImpA] = useState('');
   const [impTag, setImpTag] = useState('બોર્ડ 2027 IMP');
+  const [impIsExtra, setImpIsExtra] = useState(false);
 
   // MCQ Form State
   const [mcqQ, setMcqQ] = useState('');
@@ -297,10 +298,12 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({ onClose }) => 
         marks: impMarks,
         question: impQ.trim(),
         answer: impA.trim(),
-        boardTag: impTag.trim() || undefined,
+        boardTag: impTag.trim() || (impIsExtra ? 'વધારાના પ્રેક્ટિસ (Extra)' : undefined),
+        isExtra: impIsExtra,
       });
       setImpQ('');
       setImpA('');
+      setImpIsExtra(false);
     } else if (kind === 'mcq') {
       if (!mcqQ.trim() || !optA.trim() || !optB.trim() || !optC.trim() || !optD.trim()) {
         showToast('પ્રશ્ન અને ચારેય વિકલ્પો (A, B, C, D) ભરો.', 'error');
@@ -561,6 +564,15 @@ export const AdminPanelModal: React.FC<AdminPanelModalProps> = ({ onClose }) => 
                         />
                       </div>
                     </div>
+                    <label className="flex items-center gap-2.5 text-xs font-semibold text-[#334155] cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={impIsExtra}
+                        onChange={(e) => setImpIsExtra(e.target.checked)}
+                        className="w-4 h-4 rounded border-slate-300 accent-[#1D4ED8]"
+                      />
+                      વધારાના પ્રેક્ટિસ પ્રશ્નો (Extra) વિભાગમાં દર્શાવો
+                    </label>
                     <div>
                       <label className="block text-xs font-semibold text-[#475569] mb-1">
                         IMP પ્રશ્ન

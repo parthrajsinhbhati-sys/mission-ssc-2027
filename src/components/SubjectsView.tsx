@@ -26,6 +26,7 @@ import { ActiveTestConfig, PaperItem, SubjectId, SubjectSubTab } from '../types'
 import { MindMapTree } from './MindMapTree';
 import { PaperPreviewModal } from './PaperPreviewModal';
 import { SmartTextbookReader } from './SmartTextbookReader';
+import { SectionAPractice } from './SectionAPractice';
 
 interface SubjectsViewProps {
   selectedSubject: SubjectId;
@@ -36,7 +37,7 @@ interface SubjectsViewProps {
 const SUB_TABS: { id: SubjectSubTab; label: string }[] = [
   { id: 'reader', label: 'સ્માર્ટ પાઠ્યપુસ્તક (Smart Reader)' },
   { id: 'imp', label: 'IMP પ્રશ્નો' },
-  { id: 'mcq', label: 'MCQ / OMR ટેસ્ટ' },
+  { id: 'mcq', label: 'વિભાગ A: હેતુલક્ષી પ્રેક્ટિસ (24 ગુણ)' },
   { id: 'formulas', label: 'સૂત્રો અને વન-લાઇનર' },
   { id: 'notes', label: 'નોટ્સ અને માઇન્ડ મેપ' },
   { id: 'model', label: 'મોડેલ પેપર્સ (80 ગુણ)' },
@@ -73,7 +74,7 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
 
   const [activeTab, setActiveTab] = useState<SubjectSubTab>('reader');
   const [selectedChapterId, setSelectedChapterId] = useState<string>('all');
-  const [marksFilter, setMarksFilter] = useState<'all' | 2 | 3 | 4>('all');
+  const [marksFilter, setMarksFilter] = useState<'all' | 2 | 3 | 4 | 'extra'>('all');
   const [expandedIMPIds, setExpandedIMPIds] = useState<string[]>([]);
   const [flippedFormulaIds, setFlippedFormulaIds] = useState<string[]>([]);
   const [onlyBookmarked, setOnlyBookmarked] = useState(false);
@@ -104,6 +105,7 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
     return allIMPQuestions.filter((q) => {
       if (q.subjectId !== selectedSubject) return false;
       if (selectedChapterId !== 'all' && q.chapterId !== selectedChapterId) return false;
+      if (marksFilter === 'extra') return Boolean(q.isExtra);
       if (marksFilter !== 'all' && q.marks !== marksFilter) return false;
       return true;
     });
@@ -286,8 +288,8 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
               ))}
             </select>
 
-            <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl self-start sm:self-auto">
-              {(['all', 2, 3, 4] as const).map((m) => (
+            <div className="flex items-center flex-wrap gap-1 p-1 bg-slate-100 rounded-xl self-start sm:self-auto">
+              {(['all', 2, 3, 4, 'extra'] as const).map((m) => (
                 <button
                   key={String(m)}
                   type="button"
@@ -298,7 +300,11 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
                       : 'text-[#475569] hover:text-[#0F172A]'
                   }`}
                 >
-                  {m === 'all' ? 'બધા ગુણ' : `${m} ગુણ`}
+                  {m === 'all'
+                    ? 'બધા ગુણ'
+                    : m === 'extra'
+                    ? 'વધારાના પ્રેક્ટિસ પ્રશ્નો (Extra)'
+                    : `${m} ગુણ`}
                 </button>
               ))}
             </div>
@@ -390,57 +396,15 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
         </div>
       )}
 
-      {/* ================= TAB 2: MCQ અને OMR પ્રેક્ટિસ ટેસ્ટ ================= */}
+      {/* ================= TAB 2: વિભાગ A: હેતુલક્ષી પ્રેક્ટિસ (24 ગુણ) ================= */}
       {activeTab === 'mcq' && (
-        <div className="space-y-4">
-          <div className="rounded-2xl bg-[#EFF6FF] border border-[#BFDBFE] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 className="text-base font-bold text-[#0F172A]">
-                {subjectInfo.shortName} — સંપૂર્ણ વિષય OMR પ્રેક્ટિસ ટેસ્ટ
-              </h3>
-              <p className="text-xs sm:text-sm text-[#475569] mt-0.5 tabular-nums">
-                કુલ {subjectMCQs.length} પ્રશ્નો · વાસ્તવિક OMR બબલ શીટ (A, B, C, D) · તાત્કાલિક પરિણામ
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => launchSubjectMCQTest('all')}
-              className="min-h-[44px] px-5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-bold flex items-center justify-center gap-2 shrink-0 cursor-pointer"
-            >
-              <Play className="w-4 h-4" />
-              ટેસ્ટ શરૂ કરો
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {chapters.map((ch) => {
-              const count = subjectMCQs.filter((m) => m.chapterId === ch.id).length;
-              return (
-                <div
-                  key={ch.id}
-                  className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 flex flex-col justify-between gap-3"
-                >
-                  <div>
-                    <p className="text-xs text-[#64748B] tabular-nums">
-                      પ્રકરણ {ch.number} · બોર્ડ ગુણભાર ~{ch.weightageMarks} ગુણ · {count} MCQs
-                    </p>
-                    <h4 className="text-base font-bold text-[#0F172A] mt-1">{ch.title}</h4>
-                    <p className="text-xs text-[#475569] mt-1 leading-relaxed">{ch.shortSummary}</p>
-                  </div>
-                  <button
-                    type="button"
-                    disabled={count === 0}
-                    onClick={() => launchSubjectMCQTest(ch.id)}
-                    className="min-h-[42px] w-full rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] hover:bg-[#1D4ED8] hover:text-white text-[#1D4ED8] text-xs font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-40 cursor-pointer"
-                  >
-                    <Play className="w-3.5 h-3.5" />
-                    આ પ્રકરણની OMR ટેસ્ટ આપો
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        <SectionAPractice
+          subjectId={selectedSubject}
+          subjectInfo={subjectInfo}
+          chapters={chapters}
+          subjectMCQs={subjectMCQs}
+          onLaunchMCQTest={launchSubjectMCQTest}
+        />
       )}
 
       {/* ================= TAB 3: સૂત્રો અને વન-લાઇનર (Formula Bank) ================= */}

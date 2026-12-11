@@ -62,6 +62,8 @@ export interface Chapter {
   shortSummary: string;
 }
 
+export type SectionASubTab = 'mcq' | 'blanks' | 'tf' | 'oneword' | 'match';
+
 export interface IMPQuestion {
   id: string;
   subjectId: SubjectId;
@@ -70,6 +72,7 @@ export interface IMPQuestion {
   question: string;
   answer: string;
   boardTag?: string;
+  isExtra?: boolean;
   isCustom?: boolean;
 }
 
@@ -82,6 +85,48 @@ export interface MCQQuestion {
   correctIndex: 0 | 1 | 2 | 3;
   explanation: string;
   isCustom?: boolean;
+}
+
+export interface BlankQuestion {
+  id: string;
+  subjectId: SubjectId;
+  chapterId: string;
+  prompt: string; // Contains ______ for blank
+  options: [string, string, string];
+  answer: string;
+  explanation?: string;
+}
+
+export interface TrueFalseQuestion {
+  id: string;
+  subjectId: SubjectId;
+  chapterId: string;
+  statement: string;
+  isTrue: boolean;
+  explanation: string;
+}
+
+export interface OneWordQuestion {
+  id: string;
+  subjectId: SubjectId;
+  chapterId: string;
+  question: string;
+  answer: string;
+  hint?: string;
+}
+
+export interface MatchPairItem {
+  id: string;
+  left: string;
+  right: string;
+}
+
+export interface MatchPairSet {
+  id: string;
+  subjectId: SubjectId;
+  chapterId: string;
+  title: string;
+  pairs: MatchPairItem[];
 }
 
 export interface FormulaCard {
