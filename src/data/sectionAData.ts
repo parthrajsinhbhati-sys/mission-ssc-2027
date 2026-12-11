@@ -7,15 +7,96 @@ import {
 
 // ======================== ૧. ખાલી જગ્યા (Fill in the Blanks) ========================
 export const SECTION_A_BLANKS: BlankQuestion[] = [
-  // બેઝિક ગણિત
+  // બેઝિક ગણિત — પ્રકરણ 1: વાસ્તવિક સંખ્યાઓ (10 ખાલી જગ્યા)
   {
-    id: 'blk-m-1',
+    id: 'blk-m1-1',
     subjectId: 'maths',
     chapterId: 'm-ch1',
-    prompt: 'બે પરસ્પર અવિભાજ્ય સંખ્યાઓનો ગુ.સા.અ. (HCF) હંમેશા ______ હોય છે.',
-    options: ['0', '1', '2'],
+    prompt: '3 + 2√5 એ ______ સંખ્યા છે. [માર્ચ 2024 PYQ]',
+    options: ['સંમેય', 'અસંમેય', 'ઋણપૂર્ણાંક'],
+    answer: 'અસંમેય',
+    explanation: 'સંમેય અને અસંમેય સંખ્યાનો સરવાળો હંમેશાં અસંમેય હોય છે.',
+  },
+  {
+    id: 'blk-m1-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    prompt: '1080 = 2ˣ × 3ʸ × 5 હોય તો x − y = ______. [માર્ચ 2025 PYQ]',
+    options: ['2', '0', '3'],
+    answer: '0',
+    explanation: '1080 = 2³ × 3³ × 5 હોવાથી x = 3 અને y = 3 ⇒ x − y = 3 − 3 = 0.',
+  },
+  {
+    id: 'blk-m1-3',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    prompt: 'ગુ.સા.અ. (11, 13) = ______. [જૂન 2025 PYQ]',
+    options: ['1', '143', '2'],
     answer: '1',
-    explanation: 'પરસ્પર અવિભાજ્ય સંખ્યાઓમાં 1 સિવાય કોઈ સામાન્ય અવયવ હોતો નથી.',
+    explanation: '11 અને 13 બંને અવિભાજ્ય સંખ્યાઓ હોવાથી તેમનો ગુ.સા.અ. 1 થાય.',
+  },
+  {
+    id: 'blk-m1-4',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    prompt: '√7 એ ______ સંખ્યા છે. [માર્ચ 2026 PYQ]',
+    options: ['સંમેય', 'અસંમેય', 'પૂર્ણ'],
+    answer: 'અસંમેય',
+    explanation: '7 અવિભાજ્ય સંખ્યા હોવાથી √7 અસંમેય સંખ્યા છે.',
+  },
+  {
+    id: 'blk-m1-5',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    prompt: '(3 + √23) − √23 એ ______ સંખ્યા છે. [જૂન 2026 PYQ]',
+    options: ['સંમેય', 'અસંમેય', 'ઋણ પૂર્ણાંક'],
+    answer: 'સંમેય',
+    explanation: '(3 + √23) − √23 = 3, જે સંમેય સંખ્યા છે.',
+  },
+  {
+    id: 'blk-m1-6',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    prompt: 'દરેક વિભાજ્ય સંખ્યાને ______ સંખ્યાઓના ગુણાકાર તરીકે અનન્ય રીતે દર્શાવી શકાય છે.',
+    options: ['સંમેય', 'અવિભાજ્ય', 'પૂર્ણ'],
+    answer: 'અવિભાજ્ય',
+    explanation: 'અંકગણિતના મૂળભૂત પ્રમેય મુજબ દરેક વિભાજ્ય સંખ્યાને અવિભાજ્ય સંખ્યાઓના ગુણાકાર તરીકે લખી શકાય.',
+  },
+  {
+    id: 'blk-m1-7',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    prompt: '8, 9 અને 25 નો ગુ.સા.અ. ______ થાય.',
+    options: ['1', '8', '1800'],
+    answer: '1',
+    explanation: '8 = 2³, 9 = 3², 25 = 5² માં 1 સિવાય કોઈ સામાન્ય અવયવ નથી.',
+  },
+  {
+    id: 'blk-m1-8',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    prompt: '8, 9 અને 25 નો લ.સા.અ. ______ થાય.',
+    options: ['1', '72', '1800'],
+    answer: '1800',
+    explanation: 'લ.સા.અ.(8, 9, 25) = 2³ × 3² × 5² = 8 × 9 × 25 = 1800.',
+  },
+  {
+    id: 'blk-m1-9',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    prompt: 'π એ ______ સંખ્યા છે.',
+    options: ['સંમેય', 'અસંમેય', 'પૂર્ણાંક'],
+    answer: 'અસંમેય',
+    explanation: 'π નું દશાંશ સ્વરૂપ અનંત અનાવૃત હોવાથી તે અસંમેય સંખ્યા છે.',
+  },
+  {
+    id: 'blk-m1-10',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    prompt: '156 ના અવિભાજ્ય અવયવો 2ˣ × 3 × 13 હોય, તો x = ______.',
+    options: ['1', '2', '3'],
+    answer: '2',
+    explanation: '156 = 4 × 39 = 2² × 3 × 13 ⇒ x = 2.',
   },
   {
     id: 'blk-m-2',
@@ -216,14 +297,86 @@ export const SECTION_A_BLANKS: BlankQuestion[] = [
 
 // ======================== ૨. ખરાં-ખોટાં (True / False) ========================
 export const SECTION_A_TRUE_FALSE: TrueFalseQuestion[] = [
-  // બેઝિક ગણિત
+  // બેઝિક ગણિત — પ્રકરણ 1: વાસ્તવિક સંખ્યાઓ (10 ખરાં-ખોટાં)
   {
-    id: 'tf-m-1',
+    id: 'tf-m1-1',
     subjectId: 'maths',
     chapterId: 'm-ch1',
-    statement: '√2 એ એક સંમેય સંખ્યા છે.',
+    statement: '17 અને 23 નો ગુ.સા.અ. 1 છે. [માર્ચ 2023 PYQ]',
+    isTrue: true,
+    explanation: '17 અને 23 બંને અવિભાજ્ય સંખ્યાઓ હોવાથી તેમનો ગુ.સા.અ. 1 થાય.',
+  },
+  {
+    id: 'tf-m1-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    statement: '√5 એ અસંમેય સંખ્યા છે. [માર્ચ 2022 PYQ]',
+    isTrue: true,
+    explanation: '5 અવિભાજ્ય સંખ્યા હોવાથી √5 અસંમેય સંખ્યા છે.',
+  },
+  {
+    id: 'tf-m1-3',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    statement: '17, 23 અને 29 નો ગુ.સા.અ. 1 થાય. [માર્ચ 2024 PYQ]',
+    isTrue: true,
+    explanation: '17, 23 અને 29 ત્રણેય અવિભાજ્ય સંખ્યાઓ હોવાથી તેમનો ગુ.સા.અ. 1 થાય.',
+  },
+  {
+    id: 'tf-m1-4',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    statement: '√2 એ અસંમેય સંખ્યા છે. [માર્ચ 2025 PYQ]',
+    isTrue: true,
+    explanation: '√2 ને p/q સ્વરૂપે દર્શાવી ન શકાય, તેથી તે અસંમેય સંખ્યા છે.',
+  },
+  {
+    id: 'tf-m1-5',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    statement: '12, 15 અને 21 નો ગુ.સા.અ. 1 છે. [માર્ચ 2025 PYQ]',
     isTrue: false,
-    explanation: '√2 એ અસંમેય સંખ્યા છે કારણ કે તેને p/q સ્વરૂપે દર્શાવી શકાતી નથી.',
+    explanation: 'સાચો ગુ.સા.અ. 3 છે (12 = 2²×3, 15 = 3×5, 21 = 3×7).',
+  },
+  {
+    id: 'tf-m1-6',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    statement: 'સંમેય સંખ્યા અને અસંમેય સંખ્યાનો સરવાળો અસંમેય હોય છે. [જૂન 2025 PYQ]',
+    isTrue: true,
+    explanation: 'એક સંમેય અને એક અસંમેય સંખ્યાનો સરવાળો કે તફાવત હંમેશાં અસંમેય હોય છે.',
+  },
+  {
+    id: 'tf-m1-7',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    statement: 'ગુ.સા.અ. (6, 72) = 6. [માર્ચ 2026 PYQ]',
+    isTrue: true,
+    explanation: '72 એ 6 વડે વિભાજ્ય (6 × 12 = 72) હોવાથી ગુ.સા.અ.(6, 72) = 6 થાય.',
+  },
+  {
+    id: 'tf-m1-8',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    statement: 'ગુ.સા.અ. (21, 31) = 1 થાય. [જૂન 2026 PYQ]',
+    isTrue: true,
+    explanation: '21 = 3 × 7 અને 31 અવિભાજ્ય છે; બંનેમાં 1 સિવાય કોઈ સામાન્ય અવયવ નથી.',
+  },
+  {
+    id: 'tf-m1-9',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    statement: 'ત્રણ સંખ્યાઓ p, q, r માટે ગુ.સા.અ.(p, q, r) × લ.સા.અ.(p, q, r) = p × q × r હંમેશાં સત્ય છે.',
+    isTrue: false,
+    explanation: 'આ સૂત્ર ફક્ત બે ધન પૂર્ણાંકો માટે જ સત્ય છે, ત્રણ સંખ્યાઓ માટે હંમેશાં સત્ય નથી.',
+  },
+  {
+    id: 'tf-m1-10',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    statement: '22/7 એ સંમેય સંખ્યા છે.',
+    isTrue: true,
+    explanation: '22/7 એ p/q સ્વરૂપમાં છે જ્યાં p = 22, q = 7 ≠ 0 પૂર્ણાંકો છે, તેથી તે સંમેય સંખ્યા છે.',
   },
   {
     id: 'tf-m-2',
@@ -379,14 +532,80 @@ export const SECTION_A_TRUE_FALSE: TrueFalseQuestion[] = [
 
 // ======================== ૩. એક શબ્દ/અંક/વાક્યમાં ઉત્તર ========================
 export const SECTION_A_ONE_WORD: OneWordQuestion[] = [
-  // બેઝિક ગણિત
+  // બેઝિક ગણિત — પ્રકરણ 1: વાસ્તવિક સંખ્યાઓ (10 એક શબ્દ/અંક/વાક્યમાં ઉત્તર)
   {
-    id: 'ow-m-1',
+    id: 'ow-m1-1',
     subjectId: 'maths',
     chapterId: 'm-ch1',
-    question: 'સૌથી નાની અવિભાજ્ય સંખ્યા અને સૌથી નાની વિભાજ્ય સંખ્યાનો ગુ.સા.અ. કેટલો થાય?',
-    answer: '2 (કારણ કે સૌથી નાની અવિભાજ્ય = 2 અને સૌથી નાની વિભાજ્ય = 4; ગુ.સા.અ.(2, 4) = 2)',
-    hint: 'સૌથી નાની અવિભાજ્ય = 2 અને વિભાજ્ય = 4.',
+    question: '18 અને 81 નો ગુ.સા.અ. કેટલો થાય? [માર્ચ 2024 PYQ]',
+    answer: '9',
+    hint: '18 = 2 × 3² અને 81 = 3⁴.',
+  },
+  {
+    id: 'ow-m1-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    question: 'p, q, r અવિભાજ્ય પૂર્ણાંકો હોય તો તેમનો લ.સા.અ. શું થાય? [માર્ચ 2025 PYQ]',
+    answer: 'pqr',
+    hint: 'ભિન્ન અવિભાજ્ય સંખ્યાઓનો લ.સા.અ. તેમનો ગુણાકાર થાય.',
+  },
+  {
+    id: 'ow-m1-3',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    question: '12, 15 અને 21 નો લ.સા.અ. કેટલો થાય? [માર્ચ 2026 PYQ]',
+    answer: '420',
+    hint: '2² × 3 × 5 × 7.',
+  },
+  {
+    id: 'ow-m1-4',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    question: 'x, y, z અવિભાજ્ય પૂર્ણાંકો હોય, તો તેમનો ગુ.સા.અ. શું થાય? [જૂન 2026 PYQ]',
+    answer: '1',
+    hint: 'અવિભાજ્ય સંખ્યાઓમાં 1 સિવાય કોઈ સામાન્ય અવયવ ન હોય.',
+  },
+  {
+    id: 'ow-m1-5',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    question: '5005 ના અવિભાજ્ય અવયવો લખો.',
+    answer: '5 × 7 × 11 × 13',
+  },
+  {
+    id: 'ow-m1-6',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    question: '7429 ના અવિભાજ્ય અવયવો લખો.',
+    answer: '17 × 19 × 23',
+  },
+  {
+    id: 'ow-m1-7',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    question: 'બે ધન પૂર્ણાંકો a અને b માટે ગુ.સા.અ. અને લ.સા.અ. વચ્ચેનો સંબંધ દર્શાવતું સૂત્ર લખો.',
+    answer: 'ગુ.સા.અ.(a, b) × લ.સા.અ.(a, b) = a × b',
+  },
+  {
+    id: 'ow-m1-8',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    question: 'સૌથી નાની વિભાજ્ય સંખ્યા કઈ છે?',
+    answer: '4',
+  },
+  {
+    id: 'ow-m1-9',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    question: 'સૌથી નાની અવિભાજ્ય સંખ્યા કઈ છે?',
+    answer: '2',
+  },
+  {
+    id: 'ow-m1-10',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    question: '32760 ને અવિભાજ્ય અવયવોના ઘાત સ્વરૂપે દર્શાવો.',
+    answer: '2³ × 3² × 5 × 7 × 13',
   },
   {
     id: 'ow-m-2',
@@ -539,7 +758,31 @@ export const SECTION_A_ONE_WORD: OneWordQuestion[] = [
 
 // ======================== ૪. જોડકાં (Match the Pair) ========================
 export const SECTION_A_MATCH_SETS: MatchPairSet[] = [
-  // બેઝિક ગણિત જોડકાં Sets
+  // બેઝિક ગણિત જોડકાં Sets — પ્રકરણ 1: વાસ્તવિક સંખ્યાઓ
+  {
+    id: 'mp-m1-set1',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    title: 'સેટ 1 — વાસ્તવિક સંખ્યાઓ (ગુ.સા.અ., લ.સા.અ. અને અસંમેય સંખ્યા)',
+    pairs: [
+      { id: 'm1s1-p1', left: 'ગુ.સા.અ. (6, 20)', right: '2' },
+      { id: 'm1s1-p2', left: 'લ.સા.અ. (6, 20)', right: '60' },
+      { id: 'm1s1-p3', left: 'ગુ.સા.અ. (17, 23)', right: '1' },
+      { id: 'm1s1-p4', left: '√3', right: 'અસંમેય સંખ્યા' },
+    ],
+  },
+  {
+    id: 'mp-m1-set2',
+    subjectId: 'maths',
+    chapterId: 'm-ch1',
+    title: 'સેટ 2 — અવિભાજ્ય અવયવો અને ચલ સ્વરૂપ ગુ.સા.અ./લ.સા.અ.',
+    pairs: [
+      { id: 'm1s2-p1', left: 'p = a²b³, q = ab² નો ગુ.સા.અ.', right: 'ab²' },
+      { id: 'm1s2-p2', left: 'p = a²b³, q = ab² નો લ.સા.અ.', right: 'a²b³' },
+      { id: 'm1s2-p3', left: '140 ના અવિભાજ્ય અવયવો', right: '2² × 5 × 7' },
+      { id: 'm1s2-p4', left: '3 + √2', right: 'અસંમેય સંખ્યા' },
+    ],
+  },
   {
     id: 'mp-m-1',
     subjectId: 'maths',

@@ -22,7 +22,7 @@ import {
 import { CHAPTERS, SUBJECTS } from '../data/subjects';
 import { getNoteForChapter } from '../data/formulasAndNotesData';
 import { useApp } from '../context/AppContext';
-import { ActiveTestConfig, PaperItem, SubjectId, SubjectSubTab } from '../types';
+import { ActiveTestConfig, IMPQuestion, PaperItem, SubjectId, SubjectSubTab } from '../types';
 import { MindMapTree } from './MindMapTree';
 import { PaperPreviewModal } from './PaperPreviewModal';
 import { SmartTextbookReader } from './SmartTextbookReader';
@@ -43,6 +43,26 @@ const SUB_TABS: { id: SubjectSubTab; label: string }[] = [
   { id: 'model', label: 'મોડેલ પેપર્સ (80 ગુણ)' },
   { id: 'pyq', label: 'જૂના બોર્ડ પેપર્સ' },
 ];
+
+const BOARD_PYQ_TAG_REGEX = /(?:માર્ચ|જૂન|જુલાઈ|મે|March|June|July)\s*20\d{2}|\bPYQ\b/i;
+
+function isBoardPYQQuestion(item: IMPQuestion): boolean {
+  return Boolean(item.boardTag && BOARD_PYQ_TAG_REGEX.test(item.boardTag));
+}
+
+function getPaperMetaStats(paper: PaperItem): { questionCount: number; hasSolutions: boolean } {
+  let questionCount = 0;
+  let hasSolutions = false;
+  (paper.sections || []).forEach((sec) => {
+    sec.questions.forEach((q) => {
+      questionCount += 1;
+      if (typeof q !== 'string' && q.solution) {
+        hasSolutions = true;
+      }
+    });
+  });
+  return { questionCount, hasSolutions };
+}
 
 const SubjectSmallIcon: React.FC<{ id: SubjectId }> = ({ id }) => {
   switch (id) {
@@ -74,7 +94,7 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
 
   const [activeTab, setActiveTab] = useState<SubjectSubTab>('reader');
   const [selectedChapterId, setSelectedChapterId] = useState<string>('all');
-  const [marksFilter, setMarksFilter] = useState<'all' | 2 | 3 | 4 | 'extra'>('all');
+  const [marksFilter, setMarksFilter] = useState<'all' | 2 | 3 | 4 | 'pyq' | 'extra'>('all');
   const [expandedIMPIds, setExpandedIMPIds] = useState<string[]>([]);
   const [flippedFormulaIds, setFlippedFormulaIds] = useState<string[]>([]);
   const [onlyBookmarked, setOnlyBookmarked] = useState(false);
@@ -105,11 +125,20 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
     return allIMPQuestions.filter((q) => {
       if (q.subjectId !== selectedSubject) return false;
       if (selectedChapterId !== 'all' && q.chapterId !== selectedChapterId) return false;
+      if (marksFilter === 'pyq') return isBoardPYQQuestion(q);
       if (marksFilter === 'extra') return Boolean(q.isExtra);
       if (marksFilter !== 'all' && q.marks !== marksFilter) return false;
       return true;
     });
   }, [allIMPQuestions, selectedSubject, selectedChapterId, marksFilter]);
+
+  const chapterPYQCount = useMemo(() => {
+    return allIMPQuestions.filter((q) => {
+      if (q.subjectId !== selectedSubject) return false;
+      if (selectedChapterId !== 'all' && q.chapterId !== selectedChapterId) return false;
+      return isBoardPYQQuestion(q);
+    }).length;
+  }, [allIMPQuestions, selectedSubject, selectedChapterId]);
 
   const subjectMCQs = useMemo(
     () => allMCQs.filter((q) => q.subjectId === selectedSubject),
@@ -130,12 +159,24 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
     [allPapers, selectedSubject]
   );
 
-  const pyqPapers = useMemo(() => {
+  const allSubjectPyqPapers = useMemo(() => {
     return allPapers
       .filter((p) => p.subjectId === selectedSubject && p.type === 'pyq')
-      .filter((p) => (pyqYearFilter === 'all' ? true : p.year === pyqYearFilter))
-      .sort((a, b) => b.year - a.year);
-  }, [allPapers, selectedSubject, pyqYearFilter]);
+      .sort((a, b) => {
+        if (a.sortOrder !== undefined && b.sortOrder !== undefined) {
+          return a.sortOrder - b.sortOrder;
+        }
+        if (a.sortOrder !== undefined) return -1;
+        if (b.sortOrder !== undefined) return 1;
+        return b.year - a.year;
+      });
+  }, [allPapers, selectedSubject]);
+
+  const pyqPapers = useMemo(() => {
+    return allSubjectPyqPapers.filter((p) =>
+      pyqYearFilter === 'all' ? true : p.year === pyqYearFilter
+    );
+  }, [allSubjectPyqPapers, pyqYearFilter]);
 
   const toggleExpandIMP = (id: string) => {
     setExpandedIMPIds((prev) =>
@@ -289,21 +330,23 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
             </select>
 
             <div className="flex items-center flex-wrap gap-1 p-1 bg-slate-100 rounded-xl self-start sm:self-auto">
-              {(['all', 2, 3, 4, 'extra'] as const).map((m) => (
+              {(['all', 2, 3, 4, 'pyq', 'extra'] as const).map((m) => (
                 <button
                   key={String(m)}
                   type="button"
                   onClick={() => setMarksFilter(m)}
-                  className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+                  className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors tabular-nums ${
                     marksFilter === m
                       ? 'bg-white text-[#1D4ED8] shadow-xs'
                       : 'text-[#475569] hover:text-[#0F172A]'
                   }`}
                 >
                   {m === 'all'
-                    ? 'બધા ગુણ'
+                    ? 'બધા'
+                    : m === 'pyq'
+                    ? `બોર્ડ PYQs${chapterPYQCount > 0 ? ` (${chapterPYQCount})` : ''}`
                     : m === 'extra'
-                    ? 'વધારાના પ્રેક્ટિસ પ્રશ્નો (Extra)'
+                    ? 'વધારાના પ્રેક્ટિસ પ્રશ્નો'
                     : `${m} ગુણ`}
                 </button>
               ))}
@@ -312,13 +355,16 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
 
           {filteredIMPs.length === 0 ? (
             <div className="rounded-2xl bg-white border border-slate-200 p-8 text-center text-sm text-[#64748B]">
-              આ ફિલ્ટર માટે હાલ કોઈ IMP પ્રશ્નો નથી. અન્ય ગુણ અથવા પ્રકરણ પસંદ કરો.
+              {marksFilter === 'pyq'
+                ? 'આ પ્રકરણ માટે હાલ કોઈ બોર્ડ PYQ પ્રશ્ન નોંધાયેલ નથી. અન્ય પ્રકરણ અથવા "બધા" ફિલ્ટર પસંદ કરો.'
+                : 'આ ફિલ્ટર માટે હાલ કોઈ IMP પ્રશ્નો નથી. અન્ય ગુણ અથવા પ્રકરણ પસંદ કરો.'}
             </div>
           ) : (
             <div className="space-y-3">
               {filteredIMPs.map((item) => {
                 const isExpanded = expandedIMPIds.includes(item.id);
                 const isRevised = state.revisedQuestionIds.includes(item.id);
+                const isPYQ = isBoardPYQQuestion(item);
                 const ch = chapters.find((c) => c.id === item.chapterId);
 
                 return (
@@ -333,7 +379,14 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
                         <span>
                           પ્રકરણ {ch?.number}: {ch?.title} ·{' '}
                           <strong className="text-[#1D4ED8]">{item.marks} ગુણ</strong>
-                          {item.boardTag ? ` · ${item.boardTag}` : ''}
+                          {item.boardTag && (
+                            <>
+                              {' · '}
+                              <span className={isPYQ ? 'font-bold text-amber-700' : ''}>
+                                {item.boardTag}
+                              </span>
+                            </>
+                          )}
                           {item.isCustom ? ' · શિક્ષક ઉમેરેલ' : ''}
                         </span>
                       </div>
@@ -643,69 +696,84 @@ export const SubjectsView: React.FC<SubjectsViewProps> = ({
       {/* ================= TAB 6: જૂના બોર્ડ પેપર્સ (PYQs) ================= */}
       {activeTab === 'pyq' && (
         <div className="space-y-4">
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1 bg-slate-100 rounded-xl w-fit">
-            {(['all', 2026, 2025, 2024, 2023, 2022] as const).map((yr) => (
-              <button
-                key={String(yr)}
-                type="button"
-                onClick={() => setPyqYearFilter(yr)}
-                className={`min-h-[38px] px-3.5 rounded-lg text-xs font-bold tabular-nums whitespace-nowrap cursor-pointer transition-colors ${
-                  pyqYearFilter === yr
-                    ? 'bg-white text-[#1D4ED8] shadow-xs'
-                    : 'text-[#475569] hover:text-[#0F172A]'
-                }`}
-              >
-                {yr === 'all' ? 'બધા વર્ષ (2022-26)' : `માર્ચ ${yr}`}
-              </button>
-            ))}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar p-1 bg-slate-100 rounded-xl w-fit max-w-full">
+              {(['all', 2022, 2023, 2024, 2025, 2026] as const).map((yr) => (
+                <button
+                  key={String(yr)}
+                  type="button"
+                  onClick={() => setPyqYearFilter(yr)}
+                  className={`min-h-[38px] px-3.5 rounded-lg text-xs font-bold tabular-nums whitespace-nowrap cursor-pointer transition-colors ${
+                    pyqYearFilter === yr
+                      ? 'bg-white text-[#1D4ED8] shadow-xs'
+                      : 'text-[#475569] hover:text-[#0F172A]'
+                  }`}
+                >
+                  {yr === 'all' ? `બધા વર્ષ (${allSubjectPyqPapers.length})` : String(yr)}
+                </button>
+              ))}
+            </div>
+
+            {selectedSubject === 'maths' && (
+              <p className="text-xs font-medium text-[#64748B] tabular-nums">
+                બેઝિક ગણિત (કોડ 18 · 18G) — કુલ 7 અધિકૃત બોર્ડ પ્રશ્નપત્રો · પગલાંવાર સોલ્યુશન સહિત
+              </p>
+            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {pyqPapers.map((paper) => (
-              <div
-                key={paper.id}
-                className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 flex flex-col justify-between gap-4"
-              >
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-slate-100 text-[#1D4ED8] flex items-center justify-center shrink-0">
-                    <History className="w-5 h-5" />
+            {pyqPapers.map((paper, idx) => {
+              const { questionCount, hasSolutions } = getPaperMetaStats(paper);
+              return (
+                <div
+                  key={paper.id}
+                  className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-[#BFDBFE] transition-colors"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center shrink-0">
+                      <History className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-[#1D4ED8] tabular-nums">
+                        {paper.shortLabel
+                          ? `${idx + 1}. બોર્ડ પરીક્ષા · ${paper.paperCode || subjectInfo.code}`
+                          : `બોર્ડ પરીક્ષા — ${paper.year}`}
+                      </p>
+                      <h4 className="text-sm sm:text-base font-extrabold text-[#0F172A] mt-0.5">
+                        {paper.shortLabel || paper.title}
+                      </h4>
+                      <p className="text-xs text-[#64748B] mt-1 tabular-nums">
+                        {paper.totalMarks} ગુણ · 3 કલાક
+                        {questionCount > 0 ? ` · ${questionCount} પ્રશ્નો` : ''}
+                        {hasSolutions ? ' · પગલાંવાર સોલ્યુશન' : ''}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs font-bold text-[#1D4ED8] tabular-nums">
-                      બોર્ડ પરીક્ષા — {paper.year}
-                    </p>
-                    <h4 className="text-sm sm:text-base font-bold text-[#0F172A] mt-0.5">
-                      {paper.title}
-                    </h4>
-                    <p className="text-xs text-[#64748B] mt-0.5 tabular-nums">
-                      {paper.totalMarks} ગુણ · 3 કલાક
-                    </p>
-                  </div>
-                </div>
 
-                <div className="flex items-center gap-2">
-                  {paper.pdfUrl && (
-                    <a
-                      href={paper.pdfUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 min-h-[42px] rounded-xl border border-slate-200 text-xs font-bold text-[#334155] hover:bg-slate-50 flex items-center justify-center gap-1.5"
+                  <div className="flex items-center gap-2">
+                    {paper.pdfUrl && (
+                      <a
+                        href={paper.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 min-h-[42px] rounded-xl border border-slate-200 text-xs font-bold text-[#334155] hover:bg-slate-50 flex items-center justify-center gap-1.5"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        ડાઉનલોડ PDF
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setPreviewPaper(paper)}
+                      className="flex-1 min-h-[42px] rounded-xl bg-[#EFF6FF] hover:bg-[#1D4ED8] text-[#1D4ED8] hover:text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                     >
-                      <ExternalLink className="w-4 h-4" />
-                      ડાઉનલોડ PDF
-                    </a>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setPreviewPaper(paper)}
-                    className="flex-1 min-h-[42px] rounded-xl bg-[#EFF6FF] hover:bg-[#1D4ED8] text-[#1D4ED8] hover:text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                  >
-                    <FileText className="w-4 h-4" />
-                    પેપર જુઓ / પ્રિન્ટ
-                  </button>
+                      <FileText className="w-4 h-4" />
+                      {hasSolutions ? 'પેપર અને સોલ્યુશન જુઓ' : 'પેપર જુઓ / પ્રિન્ટ'}
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}

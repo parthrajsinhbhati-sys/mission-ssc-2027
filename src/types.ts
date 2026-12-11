@@ -154,10 +154,19 @@ export interface ChapterNote {
   mindMap: MindMapNode;
 }
 
+export interface PaperQuestionItem {
+  number?: number;
+  question: string;
+  options?: string[];
+  subGroup?: string;
+  chapterRef?: string;
+  solution?: string;
+}
+
 export interface PaperSection {
-  sectionName: string; // e.g., "વિભાગ A (હેતુલક્ષી પ્રશ્નો)"
-  marksInfo: string;   // e.g., "24 ગુણ (દરેકનો 1 ગુણ)"
-  questions: string[];
+  sectionName: string; // e.g., "વિભાગ A (24 ગુણ)"
+  marksInfo: string;   // e.g., "પ્રશ્ન 1 થી 24 (દરેકનો 1 ગુણ)"
+  questions: (string | PaperQuestionItem)[];
 }
 
 export interface PaperItem {
@@ -165,7 +174,11 @@ export interface PaperItem {
   type: 'model' | 'pyq';
   subjectId: SubjectId;
   title: string;
+  shortLabel?: string;
+  examSession?: string;
+  paperCode?: string;
   year: number;
+  sortOrder?: number;
   totalMarks: number;
   durationMinutes: number;
   pdfUrl?: string;
