@@ -312,13 +312,46 @@ export const INITIAL_FORMULAS: FormulaCard[] = [
     formula: 'G(x, y) = ((x₁ + x₂ + x₃)/3, (y₁ + y₂ + y₃)/3)',
     note: 'ત્રિકોણ ABC ના ત્રણેય શિરોબિંદુઓ (x₁, y₁), (x₂, y₂), (x₃, y₃) પરથી મધ્યકેન્દ્રના યામ.',
   },
+  // બેઝિક ગણિત સૂત્રો — પ્રકરણ 8: ત્રિકોણમિતિનો પરિચય
   {
     id: 'f-m8-1',
     subjectId: 'maths',
     chapterId: 'm-ch8',
-    title: 'ત્રિકોણમિતિના મુખ્ય નિત્યસમો',
-    formula: 'sin²θ + cos²θ = 1  |  1 + tan²θ = sec²θ  |  1 + cot²θ = cosec²θ',
-    note: 'tan θ = sin θ / cos θ અને sin 30° = 1/2, sin 45° = 1/√2, sin 60° = √3/2.',
+    title: 'વ્યસ્ત સંબંધો (Reciprocal Relations)',
+    formula: 'sin θ · cosec θ = 1   |   cos θ · sec θ = 1   |   tan θ · cot θ = 1',
+    note: 'cosec θ = 1/sin θ, sec θ = 1/cos θ અને cot θ = 1/tan θ.',
+  },
+  {
+    id: 'f-m8-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    title: 'ગુણોત્તર સંબંધો (Quotient Relations)',
+    formula: 'tan θ = sin θ / cos θ   |   cot θ = cos θ / sin θ',
+    note: 'સાબિતીના દાખલામાં tan θ અને cot θ ને sin θ અને cos θ માં ફેરવવા માટે અત્યંત ઉપયોગી.',
+  },
+  {
+    id: 'f-m8-3',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    title: 'નિત્યસમ 1 — સાઇન અને કોસાઇન',
+    formula: 'sin²θ + cos²θ = 1',
+    note: 'આ પરથી sin²θ = 1 − cos²θ અને cos²θ = 1 − sin²θ મળે છે.',
+  },
+  {
+    id: 'f-m8-4',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    title: 'નિત્યસમ 2 — ટેન અને સેક',
+    formula: '1 + tan²θ = sec²θ   ⇒   sec²θ − tan²θ = 1',
+    note: 'ક્રમ ઊલટાય તો tan²θ − sec²θ = −1 થાય (બોર્ડ વિભાગ A માં વારંવાર પૂછાતું સૂત્ર).',
+  },
+  {
+    id: 'f-m8-5',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    title: 'નિત્યસમ 3 — કોટ અને કોસેક',
+    formula: '1 + cot²θ = cosec²θ   ⇒   cosec²θ − cot²θ = 1',
+    note: 'cot²θ = cosec²θ − 1 અને cot²θ − cosec²θ = −1.',
   },
   {
     id: 'f-m9-1',
@@ -1186,6 +1219,108 @@ export const CHAPTER_NOTES: ChapterNote[] = [
               id: 'mm-mch7-c3',
               label: 'સમાંતરબાજુ ચતુષ્કોણ',
               detail: 'બંને વિકર્ણોનાં મધ્યબિંદુ સમાન સરખાવી ખૂટતો યામ શોધવો',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    chapterId: 'm-ch8',
+    subjectId: 'maths',
+    bulletPoints: [
+      'કોષ્ટક યાદ રાખવાની ટ્રિક: 0, 1, 2, 3, 4 ને 4 વડે ભાગીને વર્ગમૂળ લેતાં સીધી sin 0°, 30°, 45°, 60°, 90° ની કિંમતો (0, 1/2, 1/√2, √3/2, 1) મળી જાય!',
+      'પાયથાગોરિયન ત્રિપુટીઓ (ગણતરી ઝડપી કરવા): (3, 4, 5), (5, 12, 13), (7, 24, 25), (8, 15, 17).',
+      'સાબિતીના દાખલામાં કોઈ પણ પદને sin θ અને cos θ માં ફેરવીને સાદું રૂપ આપવાથી સરળતાથી જવાબ મળી જાય છે.',
+      'ગુણોત્તર શોર્ટકટ "સાક – પાક – સાપા": સામેની/કર્ણ = sin, પાસેની/કર્ણ = cos, સામેની/પાસેની = tan. sin A અને cos A નું મૂલ્ય ક્યારેય 1 થી વધારે ન હોય.',
+      'ખૂણો θ (0° થી 90°) વધતાં sin θ નું મૂલ્ય વધે છે (0 → 1) અને cos θ નું મૂલ્ય ઘટે છે (1 → 0); ફક્ત θ = 45° આગળ sin θ = cos θ થાય.',
+    ],
+    keyTerms: [
+      {
+        term: 'ત્રિકોણમિતિ (Trigonometry)',
+        meaning: 'કાટકોણ ત્રિકોણની બાજુઓ અને લઘુકોણના માપ વચ્ચેના સંબંધનો અભ્યાસ.',
+      },
+      {
+        term: 'શોર્ટકટ: સાક – પાક – સાપા',
+        meaning: 'sin = સામેની/કર્ણ, cos = પાસેની/કર્ણ, tan = સામેની/પાસેની. તેમના વ્યસ્ત અનુક્રમે cosec, sec અને cot છે.',
+      },
+      {
+        term: 'વિશિષ્ટ ખૂણાઓનું કોષ્ટક',
+        meaning: '0°, 30°, 45°, 60°, 90° માટે sin = (0, 1/2, 1/√2, √3/2, 1), cos = ઊલટો ક્રમ અને tan = sin / cos.',
+      },
+      {
+        term: '૩ મુખ્ય નિત્યસમો',
+        meaning: 'sin²θ + cos²θ = 1, 1 + tan²θ = sec²θ (sec²θ − tan²θ = 1) અને 1 + cot²θ = cosec²θ (cosec²θ − cot²θ = 1).',
+      },
+    ],
+    mindMap: {
+      id: 'mm-mch8',
+      label: 'ત્રિકોણમિતિનો પરિચય',
+      detail: '૬ ગુણોત્તરો, વિશિષ્ટ ખૂણાઓનું કોષ્ટક અને ૩ મુખ્ય નિત્યસમો',
+      children: [
+        {
+          id: 'mm-mch8-a',
+          label: '(૧) ૬ ગુણોત્તરો',
+          detail: 'sin, cos, tan, cosec, sec, cot ("સાક – પાક – સાપા")',
+          children: [
+            {
+              id: 'mm-mch8-a1',
+              label: 'sin A અને cosec A',
+              detail: 'sin A = સામેની/કર્ણ · cosec A = 1/sin A (કર્ણ/સામેની)',
+            },
+            {
+              id: 'mm-mch8-a2',
+              label: 'cos A અને sec A',
+              detail: 'cos A = પાસેની/કર્ણ · sec A = 1/cos A (કર્ણ/પાસેની)',
+            },
+            {
+              id: 'mm-mch8-a3',
+              label: 'tan A અને cot A',
+              detail: 'tan A = સામેની/પાસેની = sin A/cos A · cot A = 1/tan A = cos A/sin A',
+            },
+          ],
+        },
+        {
+          id: 'mm-mch8-b',
+          label: '(૨) વિશિષ્ટ ખૂણાઓનું કોષ્ટક',
+          detail: '0°, 30°, 45°, 60°, 90° (ટ્રિક: √(0/4), √(1/4), √(2/4), √(3/4), √(4/4))',
+          children: [
+            {
+              id: 'mm-mch8-b1',
+              label: 'sin θ (0 → 1 વધે)',
+              detail: '0°: 0 | 30°: 1/2 | 45°: 1/√2 | 60°: √3/2 | 90°: 1',
+            },
+            {
+              id: 'mm-mch8-b2',
+              label: 'cos θ (1 → 0 ઘટે)',
+              detail: '0°: 1 | 30°: √3/2 | 45°: 1/√2 | 60°: 1/2 | 90°: 0',
+            },
+            {
+              id: 'mm-mch8-b3',
+              label: 'tan θ = sin θ / cos θ',
+              detail: '0°: 0 | 30°: 1/√3 | 45°: 1 | 60°: √3 | 90°: અવ્યાખ્યાયિત',
+            },
+          ],
+        },
+        {
+          id: 'mm-mch8-c',
+          label: '(૩) ૩ મુખ્ય નિત્યસમો',
+          detail: 'દરેક માન્ય ખૂણા θ માટે સત્ય ત્રિકોણમિતીય સમીકરણો',
+          children: [
+            {
+              id: 'mm-mch8-c1',
+              label: 'sin²θ + cos²θ = 1',
+              detail: 'sin²θ = 1 − cos²θ અને cos²θ = 1 − sin²θ',
+            },
+            {
+              id: 'mm-mch8-c2',
+              label: '1 + tan²θ = sec²θ',
+              detail: 'sec²θ − tan²θ = 1 અને tan²θ − sec²θ = −1',
+            },
+            {
+              id: 'mm-mch8-c3',
+              label: '1 + cot²θ = cosec²θ',
+              detail: 'cosec²θ − cot²θ = 1 અને cot²θ = cosec²θ − 1',
             },
           ],
         },
