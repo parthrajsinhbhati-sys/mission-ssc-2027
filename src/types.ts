@@ -92,7 +92,7 @@ export interface BlankQuestion {
   subjectId: SubjectId;
   chapterId: string;
   prompt: string; // Contains ______ for blank
-  options: [string, string, string];
+  options: [string, string] | [string, string, string];
   answer: string;
   explanation?: string;
 }

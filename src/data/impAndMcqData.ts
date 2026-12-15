@@ -1116,25 +1116,199 @@ export const INITIAL_IMP_QUESTIONS: IMPQuestion[] = [
     answer:
       '• શ્રેણી 105, 112, 119, ..., 994. અહીં a = 105, d = 7, aₙ = 994.\n• 994 = 105 + (n − 1)7 ⇒ 889 = 7(n − 1) ⇒ n − 1 = 127 ⇒ n = 128.',
   },
-  // Ch 6: ત્રિકોણ
+  // Ch 6: ત્રિકોણ — 2 ગુણના IMP દાખલા (4 પ્રશ્નો)
   {
     id: 'imp-m6-1',
     subjectId: 'maths',
     chapterId: 'm-ch6',
-    marks: 4,
-    boardTag: 'માર્ચ 2025 PYQ | બોર્ડ પ્રમેય IMP',
-    question: 'સમપ્રમાણતાનું મૂળભૂત પ્રમેય (થેલ્સનું પ્રમેય) લખો: જો ત્રિકોણની કોઈ એક બાજુને સમાંતર દોરેલી રેખા બાકીની બે બાજુઓને ભિન્ન બિંદુઓમાં છેદે, તો તે બાજુઓ પર કપાતા રેખાખંડો સમપ્રમાણમાં હોય છે — સાબિત કરો.',
+    marks: 2,
+    boardTag: 'સ્વાધ્યાય 6.2 IMP',
+    question: '△ABC માં DE ∥ BC છે. જો AD = 1.5 સેમી, DB = 3 સેમી અને AE = 1 સેમી હોય, તો EC શોધો.',
     answer:
-      'પક્ષ: △ABC માં DE ∥ BC છે જે AB ને D માં અને AC ને E માં છેદે છે.\nસાધ્ય: AD / DB = AE / EC.\nરચના: BE અને CD જોડો. DM ⊥ AC અને EN ⊥ AB દોરો.\nસાબિતી:\n• ar(△ADE) / ar(△BDE) = (½ × AD × EN) / (½ × DB × EN) = AD / DB.\n• ar(△ADE) / ar(△DEC) = (½ × AE × DM) / (½ × EC × DM) = AE / EC.\n• △BDE અને △DEC એક જ પાયા DE પર અને સમાંતર રેખાઓ DE તથા BC વચ્ચે આવેલા હોવાથી ar(△BDE) = ar(△DEC).\n• તેથી AD / DB = AE / EC.',
+      '• DE ∥ BC હોવાથી પ્રમેય 6.1 (થેલ્સનો પ્રમેય) મુજબ: AD/DB = AE/EC\n• ⇒ 1.5/3 = 1/EC\n• ⇒ 1/2 = 1/EC\n• ⇒ EC = 2 સેમી.',
   },
   {
     id: 'imp-m6-2',
     subjectId: 'maths',
     chapterId: 'm-ch6',
     marks: 2,
-    question: '△ABC માં DE ∥ BC છે. જો AD = 1.5 cm, DB = 3 cm અને AE = 1 cm હોય, તો EC શોધો.',
+    boardTag: 'સ્વાધ્યાય 6.3 IMP',
+    question:
+      '6 મીટર ઊંચા શિરોલંબ વાંસનો પડછાયો 4 મીટર લાંબો છે. એ જ સમયે એક મિનારાનો પડછાયો 28 મીટર હોય, તો મિનારાની ઊંચાઈ શોધો.',
     answer:
-      'સમપ્રમાણતાના મૂળભૂત પ્રમેય મુજબ: AD / DB = AE / EC\n⇒ 1.5 / 3 = 1 / EC\n⇒ 1 / 2 = 1 / EC\n⇒ EC = 2 cm.',
+      '• ધારો કે મિનારાની ઊંચાઈ h મીટર છે.\n• બંને કાટકોણ ત્રિકોણો ખૂખૂ (AA) શરતથી સમરૂપ થાય.\n• તેથી h/6 = 28/4\n• ⇒ h/6 = 7 ⇒ h = 42 મીટર.',
+  },
+  {
+    id: 'imp-m6-3',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 2,
+    boardTag: 'ઉદાહરણ 4 IMP',
+    question: 'જો PQ ∥ RS હોય અને રેખાઓ PS તથા QR બિંદુ O માં છેદે, તો સાબિત કરો કે △POQ ~ △SOR.',
+    answer:
+      '• △POQ અને △SOR માં PQ ∥ RS હોવાથી:\n• ∠P = ∠S અને ∠Q = ∠R (યુગ્મકોણો)\n• ∠POQ = ∠SOR (અભિકોણો)\n• તેથી ખૂખૂખૂ (AAA) શરત મુજબ △POQ ~ △SOR.',
+  },
+  {
+    id: 'imp-m6-4',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 2,
+    boardTag: 'ઉદાહરણ 5 IMP',
+    question:
+      '△ABC માં AB = 3.8, BC = 6, CA = 3√3, ∠A = 80°, ∠B = 60° અને △PQR માં RQ = 7.6, QP = 12, PR = 6√3 હોય, તો ∠P શોધો.',
+    answer:
+      '• AB/RQ = 3.8/7.6 = 1/2,  BC/QP = 6/12 = 1/2,  CA/PR = 3√3/(6√3) = 1/2.\n• ∴ AB/RQ = BC/QP = CA/PR = 1/2.\n• બાબાબા (SSS) શરત મુજબ △ABC ~ △RQP.\n• ∴ ∠P = ∠C = 180° − (80° + 60°) = 180° − 140° = 40°.',
+  },
+  // Ch 6: ત્રિકોણ — 3 ગુણના IMP અને PYQs (4 પ્રશ્નો)
+  {
+    id: 'imp-m6-5',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 3,
+    boardTag: 'ઉદાહરણ 1 IMP',
+    question: '△ABC માં DE ∥ BC હોય, તો સાબિત કરો કે AD/AB = AE/AC.',
+    answer:
+      '• પ્રમેય 6.1 મુજબ: AD/DB = AE/EC.\n• વ્યસ્ત લેતાં: DB/AD = EC/AE.\n• બંને બાજુ 1 ઉમેરતાં: (DB/AD) + 1 = (EC/AE) + 1\n• ⇒ (DB + AD)/AD = (EC + AE)/AE ⇒ AB/AD = AC/AE.\n• ફરી વ્યસ્ત લેતાં: AD/AB = AE/AC.',
+  },
+  {
+    id: 'imp-m6-6',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 3,
+    boardTag: 'સ્વાધ્યાય 6.3 IMP',
+    question: 'સમલંબ ચતુષ્કોણ ABCD માં AB ∥ DC અને વિકર્ણો O માં છેદે છે. સાબિત કરો કે OA/OC = OB/OD.',
+    answer:
+      '• △AOB અને △COD માં AB ∥ DC હોવાથી:\n• ∠OAB = ∠OCD અને ∠OBA = ∠ODC (યુગ્મકોણો).\n• ખૂખૂ (AA) શરતથી △AOB ~ △COD.\n• સમરૂપ ત્રિકોણોની અનુરૂપ બાજુઓ સમપ્રમાણમાં હોવાથી OA/OC = OB/OD.',
+  },
+  {
+    id: 'imp-m6-7',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 3,
+    boardTag: 'સ્વાધ્યાય 6.2 IMP',
+    question: '△ABC માં DE ∥ AC અને DF ∥ AE હોય, તો સાબિત કરો કે BF/FE = BE/EC.',
+    answer:
+      '• △ABC માં DE ∥ AC હોવાથી પ્રમેય 6.1 મુજબ: BD/DA = BE/EC ... (1)\n• △ABE માં DF ∥ AE હોવાથી પ્રમેય 6.1 મુજબ: BD/DA = BF/FE ... (2)\n• પરિણામ (1) અને (2) પરથી: BF/FE = BE/EC.',
+  },
+  {
+    id: 'imp-m6-8',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 3,
+    boardTag: 'જૂન 2026 PYQ | સ્વાધ્યાય 6.3',
+    question: '△ABC ની બાજુ BC પર બિંદુ D એવું છે કે ∠ADC = ∠BAC. સાબિત કરો કે CA² = CB · CD.',
+    answer:
+      '• △ABC અને △DAC માં:\n• ∠BAC = ∠ADC (પક્ષમાં આપેલ છે) અને ∠C = ∠C (સામાન્ય).\n• ખૂખૂ (AA) શરતથી △ABC ~ △DAC.\n• તેથી અનુરૂપ બાજુઓના ગુણોત્તર મુજબ: CA/CD = CB/CA\n• ⇒ CA² = CB · CD.',
+  },
+  // Ch 6: ત્રિકોણ — 4 ગુણના IMP અને બોર્ડ PYQs (6 પ્રશ્નો)
+  {
+    id: 'imp-m6-9',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 4,
+    boardTag: 'માર્ચ 2022, 2024, 2025, જૂન 2025, માર્ચ 2026, જૂન 2026 (18G) PYQ',
+    question: '⭐ સમપ્રમાણતાનું મૂળભૂત પ્રમેય (થેલ્સનો પ્રમેય — પ્રમેય 6.1) લખો અને સાબિત કરો.',
+    answer:
+      'પ્રતિજ્ઞા: જો ત્રિકોણની કોઈ એક બાજુને સમાંતર દોરેલી રેખા બાકીની બે બાજુઓને ભિન્ન બિંદુઓમાં છેદે, તો તે બાજુઓ પર કપાતા રેખાખંડો તે બાજુઓનું સમપ્રમાણમાં વિભાજન કરે છે.\nપક્ષ: △ABC માં DE ∥ BC, જે AB અને AC ને અનુક્રમે D અને E માં છેદે છે.\nસાધ્ય: AD/DB = AE/EC.\nરચના: BE અને CD જોડો; DM ⊥ AC અને EN ⊥ AB દોરો.\nસાબિતી:\n• ar(ADE) / ar(BDE) = (½ × AD × EN) / (½ × DB × EN) = AD/DB ... (1)\n• ar(ADE) / ar(DEC) = (½ × AE × DM) / (½ × EC × DM) = AE/EC ... (2)\n• △BDE અને △DEC એક જ પાયા DE પર અને સમાંતર રેખાઓ BC તથા DE વચ્ચે હોવાથી ar(BDE) = ar(DEC) ... (3)\n• પરિણામ (1), (2) અને (3) પરથી: AD/DB = AE/EC.',
+  },
+  {
+    id: 'imp-m6-10',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 4,
+    boardTag: 'માર્ચ 2024 (18G) & માર્ચ 2025 PYQ | ઉદાહરણ 7',
+    question:
+      '90 સેમી ઊંચી છોકરી વીજ થાંભલાના તળિયેથી 1.2 મી/સે ની ઝડપે દૂર જાય છે. વીજ ગોળો 3.6 મી ઊંચે હોય, તો 4 સેકન્ડ પછી પડછાયાની લંબાઈ શોધો.',
+    answer:
+      '• અહીં AB = 3.6 મી (થાંભલો), CD = 90 સેમી = 0.9 મી (છોકરી).\n• 4 સેકન્ડમાં કાપેલું અંતર BD = 1.2 × 4 = 4.8 મી. પડછાયાની લંબાઈ DE = x ધારો.\n• △ABE અને △CDE માં ∠B = ∠D = 90° અને ∠E સામાન્ય હોવાથી ખૂખૂ (AA) શરતથી △ABE ~ △CDE.\n• ⇒ BE/DE = AB/CD ⇒ (4.8 + x)/x = 3.6/0.9 = 4\n• ⇒ 4.8 + x = 4x ⇒ 3x = 4.8 ⇒ x = 1.6 મીટર.',
+  },
+  {
+    id: 'imp-m6-11',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 4,
+    boardTag: 'માર્ચ 2025 (18G) PYQ | સ્વાધ્યાય 6.2',
+    question:
+      '△PQR ની બાજુઓ PQ અને PR પર બિંદુઓ E, F છે. EF ∥ QR છે કે કેમ તે જણાવો: (i) PE = 3.9, EQ = 3, PF = 3.6, FR = 2.4 (ii) PE = 4, QE = 4.5, PF = 8, RF = 9.',
+    answer:
+      '• (i) PE/EQ = 3.9/3 = 1.3 અને PF/FR = 3.6/2.4 = 1.5.\n  બંને ગુણોત્તર સમાન નથી (1.3 ≠ 1.5), તેથી EF એ QR ને સમાંતર નથી.\n• (ii) PE/QE = 4/4.5 = 8/9 અને PF/RF = 8/9.\n  બંને ગુણોત્તર સમાન હોવાથી પ્રમેય 6.2 (પ્રતીપ) મુજબ EF ∥ QR છે.',
+  },
+  {
+    id: 'imp-m6-12',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 4,
+    boardTag: 'જૂન 2025 (18G) PYQ | સ્વાધ્યાય 6.3',
+    question: '△ODC ~ △OBA, ∠BOC = 125° અને ∠CDO = 70° હોય, તો ∠DOC, ∠DCO, ∠OAB અને ∠AOB શોધો.',
+    answer:
+      '• રૈખિક જોડથી: ∠DOC = 180° − 125° = 55°.\n• △ODC માં ત્રિકોણના ખૂણાઓના સરવાળા મુજબ: ∠DCO = 180° − (70° + 55°) = 55°.\n• △ODC ~ △OBA હોવાથી અનુરૂપ ખૂણા સમાન થાય: ∠OAB = ∠OCD = 55°.\n• અભિકોણની જોડ હોવાથી: ∠AOB = ∠DOC = 55°.',
+  },
+  {
+    id: 'imp-m6-13',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 4,
+    boardTag: 'માર્ચ 2026 (18G) PYQ | સ્વાધ્યાય 6.2',
+    question:
+      '△ABC માં DE ∥ BC, DB = 7.2, AE = 1.8, EC = 5.4 સેમી છે. (i) AD (ii) AB (iii) AC (iv) △ADE ને સમરૂપ ત્રિકોણ શોધો.',
+    answer:
+      '• (i) DE ∥ BC હોવાથી AD/DB = AE/EC ⇒ AD/7.2 = 1.8/5.4 = 1/3 ⇒ AD = 7.2/3 = 2.4 સેમી.\n• (ii) AB = AD + DB = 2.4 + 7.2 = 9.6 સેમી.\n• (iii) AC = AE + EC = 1.8 + 5.4 = 7.2 સેમી.\n• (iv) △ADE ને સમરૂપ ત્રિકોણ △ABC છે.',
+  },
+  {
+    id: 'imp-m6-14',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 4,
+    boardTag: 'જૂન 2026 (18G) PYQ',
+    question:
+      '△ABC ~ △PQR, AB = 2, BC = 3, PQ = 4, PR = 8 સેમી અને ∠C = 70° હોય, તો (i) AC (ii) QR (iii) △ABC ની પરિમિતિ (iv) ∠R શોધો.',
+    answer:
+      '• △ABC ~ △PQR હોવાથી AB/PQ = BC/QR = AC/PR. અહીં AB/PQ = 2/4 = 1/2.\n• (i) AC/8 = 1/2 ⇒ AC = 4 સેમી.\n• (ii) 3/QR = 1/2 ⇒ QR = 6 સેમી.\n• (iii) △ABC ની પરિમિતિ = AB + BC + AC = 2 + 3 + 4 = 9 સેમી.\n• (iv) અનુરૂપ ખૂણા સમાન હોવાથી ∠R = ∠C = 70°.',
+  },
+  // Ch 6: ત્રિકોણ — વધારાના પ્રેક્ટિસ પ્રશ્નો (Extra Practice — 4 દાખલા)
+  {
+    id: 'imp-m6-extra-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 2,
+    isExtra: true,
+    boardTag: 'વધારાના પ્રેક્ટિસ (Extra)',
+    question: '△ABC માં DE ∥ BC, AD = x, DB = x − 2, AE = x + 2, EC = x − 1 હોય, તો x શોધો.',
+    answer:
+      '• પ્રમેય 6.1 મુજબ AD/DB = AE/EC ⇒ x/(x − 2) = (x + 2)/(x − 1)\n• ⇒ x(x − 1) = (x − 2)(x + 2)\n• ⇒ x² − x = x² − 4 ⇒ −x = −4 ⇒ x = 4.',
+  },
+  {
+    id: 'imp-m6-extra-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 2,
+    isExtra: true,
+    boardTag: 'સ્વાધ્યાય 6.2 | વધારાના પ્રેક્ટિસ (Extra)',
+    question: 'PQ = 1.28, PR = 2.56, PE = 0.18, PF = 0.36 સેમી માટે EF ∥ QR છે કે નહીં તે ચકાસો.',
+    answer:
+      '• PE/PQ = 0.18/1.28 = 18/128 = 9/64.\n• PF/PR = 0.36/2.56 = 36/256 = 9/64.\n• બંને ગુણોત્તર સમાન હોવાથી પ્રમેય 6.2 મુજબ EF ∥ QR છે.',
+  },
+  {
+    id: 'imp-m6-extra-3',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 3,
+    isExtra: true,
+    boardTag: 'ઉદાહરણ 6 | વધારાના પ્રેક્ટિસ (Extra)',
+    question: 'જો OA · OB = OC · OD હોય, તો સાબિત કરો કે ∠A = ∠C અને ∠B = ∠D.',
+    answer:
+      '• OA · OB = OC · OD ⇒ OA/OC = OD/OB.\n• △AOD અને △COB માં OA/OC = OD/OB અને ∠AOD = ∠COB (અભિકોણો).\n• તેથી બાખૂબા (SAS) શરતથી △AOD ~ △COB.\n• સમરૂપ ત્રિકોણોના અનુરૂપ ખૂણા સમાન હોવાથી ∠A = ∠C અને ∠B = ∠D.',
+  },
+  {
+    id: 'imp-m6-extra-4',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    marks: 3,
+    isExtra: true,
+    boardTag: 'માર્ચ 2026 PYQ | વધારાના પ્રેક્ટિસ (Extra)',
+    question: '△ABC ~ △PQR તથા AD અને PM મધ્યગા હોય, તો સાબિત કરો કે AB/PQ = AD/PM.',
+    answer:
+      '• △ABC ~ △PQR હોવાથી AB/PQ = BC/QR અને ∠B = ∠Q.\n• AD અને PM મધ્યગાઓ હોવાથી BC = 2BD અને QR = 2QM.\n• ⇒ AB/PQ = (2BD)/(2QM) = BD/QM.\n• હવે △ABD અને △PQM માં AB/PQ = BD/QM અને ∠B = ∠Q હોવાથી બાખૂબા (SAS) શરતથી △ABD ~ △PQM.\n• ∴ AB/PQ = AD/PM.',
   },
   // Ch 7: યામ ભૂમિતિ
   {
@@ -2358,24 +2532,141 @@ export const INITIAL_MCQS: MCQQuestion[] = [
     correctIndex: 1,
     explanation: 'b − a = c − b ⇒ 2b = a + c ⇒ b = (a + c)/2 (સમાંતર મધ્યક).',
   },
-  // Ch 6: ત્રિકોણ
+  // Ch 6: ત્રિકોણ (15 MCQs — માર્ચ/જૂન PYQs અને બોર્ડ IMP)
   {
     id: 'mcq-m6-1',
     subjectId: 'maths',
     chapterId: 'm-ch6',
-    question: 'તમામ સમબાજુ ત્રિકોણો હંમેશા ____ હોય છે.',
-    options: ['એકરૂપ', 'સમરૂપ', 'કાટકોણ', 'સમદ્વિબાજુ નહીં'],
-    correctIndex: 1,
-    explanation: 'દરેક સમબાજુ ત્રિકોણના ખૂણા 60° હોય છે, તેથી તે હંમેશા સમરૂપ હોય છે.',
+    question: '△PQR માં EF ∥ QR છે. જો PE = 4, PF = 8 અને RF = 9 સેમી હોય, તો QE = ____ સેમી. [માર્ચ 2024 PYQ]',
+    options: ['1.5', '2.5', '4.5', '3.5'],
+    correctIndex: 2,
+    explanation: 'થેલ્સના પ્રમેય મુજબ PE/QE = PF/RF ⇒ 4/QE = 8/9 ⇒ QE = (4 × 9)/8 = 36/8 = 4.5 સેમી.',
   },
   {
     id: 'mcq-m6-2',
     subjectId: 'maths',
     chapterId: 'm-ch6',
-    question: '△ABC માં DE ∥ BC હોય અને AD = 2, DB = 4, AE = 3 હોય, તો EC = ____.',
-    options: ['4', '5', '6', '8'],
+    question: 'સમલંબ ચતુષ્કોણ PQRS માં PQ ∥ RS અને વિકર્ણો O માં છેદે છે. જો OP = 6, OQ = 9, OR = 8 હોય, તો OS = ____. [માર્ચ 2025 PYQ]',
+    options: ['58/9', '12', '58/8', '11'],
+    correctIndex: 1,
+    explanation: 'PQ ∥ RS હોવાથી △POQ ~ △ROS ⇒ OP/OR = OQ/OS ⇒ 6/8 = 9/OS ⇒ OS = (9 × 8)/6 = 12.',
+  },
+  {
+    id: 'mcq-m6-3',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    question: '△ABC અને △PQR માટે AB/QR = BC/PQ = AC/PR હોય, તો △ABC ~ ____. [માર્ચ 2026 PYQ]',
+    options: ['△RQP', '△PQR', '△QPR', 'એકપણ નહીં'],
+    correctIndex: 0,
+    explanation: 'અહીં બાજુઓની સંગતતા A ↔ R, B ↔ Q અને C ↔ P મુજબ AB/RQ = BC/QP = AC/RP હોવાથી △ABC ~ △RQP થાય.',
+  },
+  {
+    id: 'mcq-m6-4',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    question: '△ABC અને △DEF માં AC/DE = BC/DF તથા ∠C = ∠D હોય, તો ____ શરતથી સમરૂપ થાય. [જૂન 2026 PYQ]',
+    options: ['ખૂબાખૂ', 'ખૂખૂખૂ', 'બાબાબા', 'બાખૂબા'],
+    correctIndex: 3,
+    explanation: 'અહીં બે અનુરૂપ બાજુઓ (AC, BC અને DE, DF) સમપ્રમાણમાં છે તથા તેમની વચ્ચેના અંતર્ગત ખૂણા ∠C = ∠D સમાન છે, તેથી બાખૂબા (SAS) શરતથી સમરૂપ થાય.',
+  },
+  {
+    id: 'mcq-m6-5',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    question: 'AB/PQ = BC/QR = AC/PR હોય, તો ____ શરત પ્રમાણે △ABC ~ △PQR થાય. [માર્ચ 2025 PYQ]',
+    options: ['ખૂ.બા.ખૂ.', 'ખૂ.ખૂ.ખૂ.', 'બા.ખૂ.બા.', 'બા.બા.બા.'],
+    correctIndex: 3,
+    explanation: 'બંને ત્રિકોણોની ત્રણેય અનુરૂપ બાજુઓ સમપ્રમાણમાં હોવાથી બા.બા.બા. (SSS) શરત પ્રમાણે △ABC ~ △PQR થાય.',
+  },
+  {
+    id: 'mcq-m6-6',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    question: 'નીચેનામાંથી કઈ આકૃતિઓ હંમેશાં સમરૂપ હોય છે?',
+    options: ['સમદ્વિબાજુ ત્રિકોણો', 'લંબચોરસો', 'સમબાજુ ત્રિકોણો', 'કાટકોણ ત્રિકોણો'],
     correctIndex: 2,
-    explanation: 'AD/DB = AE/EC ⇒ 2/4 = 3/EC ⇒ EC = 6.',
+    explanation: 'દરેક સમબાજુ ત્રિકોણના ત્રણેય ખૂણા 60° અને ત્રણેય બાજુઓ સમાન હોવાથી બધા સમબાજુ ત્રિકોણો હંમેશાં સમરૂપ હોય છે.',
+  },
+  {
+    id: 'mcq-m6-7',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    question: '△ABC માં DE ∥ BC, AD = 2, DB = 3, AE = 4 સેમી હોય, તો EC = ____ સેમી.',
+    options: ['5', '6', '8', '10'],
+    correctIndex: 1,
+    explanation: 'થેલ્સના પ્રમેય મુજબ AD/DB = AE/EC ⇒ 2/3 = 4/EC ⇒ EC = (4 × 3)/2 = 6 સેમી.',
+  },
+  {
+    id: 'mcq-m6-8',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    question: '△ABC માં ∠A = 80°, ∠B = 40° અને △ABC ~ △PQR હોય, તો ∠R = ____. [જૂન 2026 PYQ]',
+    options: ['40°', '60°', '80°', '120°'],
+    correctIndex: 1,
+    explanation: '△ABC માં ∠C = 180° − (80° + 40°) = 60°. હવે △ABC ~ △PQR હોવાથી ∠R = ∠C = 60°.',
+  },
+  {
+    id: 'mcq-m6-9',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    question: 'સમપ્રમાણતાનું મૂળભૂત પ્રમેય બીજા કયા નામે ઓળખાય છે?',
+    options: ['યુક્લિડનો પ્રમેય', 'થેલ્સનો પ્રમેય', 'ગોસનો પ્રમેય', 'આર્કિમિડિઝનો પ્રમેય'],
+    correctIndex: 1,
+    explanation: 'પ્રમેય 6.1 (સમપ્રમાણતાનું મૂળભૂત પ્રમેય) ને ગ્રીક ગણિતશાસ્ત્રી થેલ્સના નામ પરથી થેલ્સનો પ્રમેય કહેવાય છે.',
+  },
+  {
+    id: 'mcq-m6-10',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    question: '6 મી ઊંચા વાંસનો પડછાયો 4 મી છે; એ જ સમયે મિનારાનો પડછાયો 28 મી હોય, તો મિનારાની ઊંચાઈ ____ મી.',
+    options: ['21', '36', '42', '48'],
+    correctIndex: 2,
+    explanation: 'સમરૂપ ત્રિકોણોના ગુણધર્મ મુજબ ઊંચાઈ/પડછાયો સમાન રહે: h/28 = 6/4 ⇒ h = (6 × 28)/4 = 6 × 7 = 42 મી.',
+  },
+  {
+    id: 'mcq-m6-11',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    question: 'નીચેનામાંથી કઈ શરત ત્રિકોણોની સમરૂપતાની શરત નથી?',
+    options: ['ખૂખૂ', 'બાબાબા', 'બાખૂબા', 'બાબાખૂ'],
+    correctIndex: 3,
+    explanation: 'ત્રિકોણોની સમરૂપતાની શરતો AAA (ખૂખૂખૂ), AA (ખૂખૂ), SSS (બાબાબા) અને SAS (બાખૂબા) છે; બાબાખૂ શરત નથી.',
+  },
+  {
+    id: 'mcq-m6-12',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    question: '△ABC ~ △DEF માં AB = 4, DE = 6, BC = 6 હોય, તો EF = ____.',
+    options: ['8', '9', '10', '12'],
+    correctIndex: 1,
+    explanation: '△ABC ~ △DEF ⇒ AB/DE = BC/EF ⇒ 4/6 = 6/EF ⇒ EF = (6 × 6)/4 = 36/4 = 9.',
+  },
+  {
+    id: 'mcq-m6-13',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    question: '△ABC માં DE ∥ BC હોય, તો કયો સંબંધ સાચો છે?',
+    options: ['AD/DB = AE/EC', 'AD/EC = AE/DB', 'AB/DB = AE/AC', 'AD · AE = DB · EC'],
+    correctIndex: 0,
+    explanation: 'થેલ્સના પ્રમેય (પ્રમેય 6.1) મુજબ △ABC માં DE ∥ BC હોય તો AD/DB = AE/EC થાય.',
+  },
+  {
+    id: 'mcq-m6-14',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    question: 'બે ત્રિકોણોના અનુરૂપ ખૂણાઓ સમાન હોય, તો તેમને ____ ત્રિકોણો કહેવાય.',
+    options: ['કાટકોણ', 'સમકોણિક', 'સમદ્વિબાજુ', 'ગુરુકોણ'],
+    correctIndex: 1,
+    explanation: 'જે બે ત્રિકોણોના અનુરૂપ ખૂણાઓ સમાન હોય તેમને સમકોણિક (Equiangular) ત્રિકોણો કહેવાય છે.',
+  },
+  {
+    id: 'mcq-m6-15',
+    subjectId: 'maths',
+    chapterId: 'm-ch6',
+    question: '△ABC ~ △PQR, AB/PQ = 1/2 અને △ABC ની પરિમિતિ 15 સેમી હોય, તો △PQR ની પરિમિતિ ____ સેમી.',
+    options: ['7.5', '15', '30', '60'],
+    correctIndex: 2,
+    explanation: 'સમરૂપ ત્રિકોણોની પરિમિતિનો ગુણોત્તર તેમની અનુરૂપ બાજુઓના ગુણોત્તર જેટલો હોય: 15 / પરિમિતિ(△PQR) = 1/2 ⇒ પરિમિતિ(△PQR) = 30 સેમી.',
   },
   // Ch 7: યામ ભૂમિતિ
   {
