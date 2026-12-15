@@ -1508,27 +1508,192 @@ export const INITIAL_IMP_QUESTIONS: IMPQuestion[] = [
     answer:
       '• ધારો કે A(1, 5), B(2, 3) અને C(−2, −11).\n• AB = √[(2 − 1)² + (3 − 5)²] = √(1 + 4) = √5\n• BC = √[(−2 − 2)² + (−11 − 3)²] = √(16 + 196) = √212\n• AC = √[(−2 − 1)² + (−11 − 5)²] = √(9 + 256) = √265\n• અહીં AB + BC ≠ AC હોવાથી આપેલ બિંદુઓ સમરેખ નથી.',
   },
-  // Ch 8: ત્રિકોણમિતિનો પરિચય
+  // Ch 8: ત્રિકોણમિતિનો પરિચય — 2 ગુણના IMP અને બોર્ડ PYQs (10 દાખલા)
   {
     id: 'imp-m8-1',
     subjectId: 'maths',
     chapterId: 'm-ch8',
     marks: 2,
-    boardTag: 'માર્ચ 2024 IMP',
-    question: 'કિંમત શોધો: sin 60° · cos 30° + sin 30° · cos 60°.',
+    boardTag: 'માર્ચ 2022 & માર્ચ 2026 (18G) PYQ | સ્વાધ્યાય 8.1',
+    question: 'જો sin A = 3/4 હોય, તો cos A અને tan A ના મૂલ્યો શોધો.',
     answer:
-      'sin 60° = √3/2, cos 30° = √3/2, sin 30° = 1/2, cos 60° = 1/2.\n⇒ (√3/2)(√3/2) + (1/2)(1/2)\n= 3/4 + 1/4 = 4/4 = 1.',
+      '• કાટકોણ △ABC માં ∠B = 90° ધારો.\n• sin A = BC / AC = 3/4 ⇒ BC = 3k અને AC = 4k (જ્યાં k > 0).\n• પાયથાગોરસ પ્રમેય મુજબ: AB² = AC² − BC² = (4k)² − (3k)² = 16k² − 9k² = 7k² ⇒ AB = √7 k.\n• તેથી cos A = AB / AC = (√7 k) / (4k) = √7 / 4 અને tan A = BC / AB = (3k) / (√7 k) = 3 / √7.',
   },
   {
     id: 'imp-m8-2',
     subjectId: 'maths',
     chapterId: 'm-ch8',
     marks: 2,
-    isExtra: true,
-    boardTag: 'વધારાના પ્રેક્ટિસ (Extra)',
-    question: 'જો sin A = 3/4 હોય, તો cos A અને tan A ની ગણતરી કરો.',
+    boardTag: 'માર્ચ 2022, માર્ચ 2023, માર્ચ 2024 & જૂન 2025 (18G) PYQ | સ્વાધ્યાય 8.2',
+    question: 'કિંમત શોધો: 2 tan² 45° + cos² 30° − sin² 60°.',
     answer:
-      'કાટકોણ △ABC માં ∠B = 90° લો. sin A = BC / AC = 3/4 ⇒ BC = 3k, AC = 4k.\nપાયથાગોરસ મુજબ: AB = √(AC² − BC²) = √(16k² − 9k²) = √7 k.\n• cos A = AB / AC = √7 / 4.\n• tan A = BC / AB = 3 / √7.',
+      '• અહીં tan 45° = 1, cos 30° = √3/2 અને sin 60° = √3/2.\n• કિંમતો મૂકતાં: = 2(1)² + (√3/2)² − (√3/2)²\n• = 2(1) + 3/4 − 3/4 = 2.',
+  },
+  {
+    id: 'imp-m8-3',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 2,
+    boardTag: 'માર્ચ 2024 (18G) PYQ',
+    question: 'જો sin θ = 4/5 હોય, તો cos θ અને tan θ ની કિંમત શોધો.',
+    answer:
+      '• અહીં sin θ = સામેની બાજુ / કર્ણ = 4/5 ⇒ સામેની બાજુ = 4k અને કર્ણ = 5k (જ્યાં k > 0).\n• પાયથાગોરસ પ્રમેય મુજબ પાસેની બાજુ = √[(5k)² − (4k)²] = √(25k² − 16k²) = √(9k²) = 3k.\n• તેથી cos θ = (3k)/(5k) = 3/5 અને tan θ = (4k)/(3k) = 4/3.',
+  },
+  {
+    id: 'imp-m8-4',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 2,
+    boardTag: 'માર્ચ 2024 (18G) PYQ | સ્વાધ્યાય 8.2',
+    question: 'કિંમત શોધો: sin 60° cos 30° + sin 30° cos 60°.',
+    answer:
+      '• અહીં sin 60° = √3/2, cos 30° = √3/2, sin 30° = 1/2 અને cos 60° = 1/2.\n• કિંમતો મૂકતાં: = (√3/2)(√3/2) + (1/2)(1/2)\n• = 3/4 + 1/4 = 4/4 = 1.',
+  },
+  {
+    id: 'imp-m8-5',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 2,
+    boardTag: 'માર્ચ 2025 (18G) PYQ',
+    question: 'સાબિત કરો કે cos²θ − sin²θ = 2 cos²θ − 1.',
+    answer:
+      '• ડાબી બાજુ = cos²θ − sin²θ.\n• નિત્યસમ sin²θ = 1 − cos²θ મૂકતાં:\n• = cos²θ − (1 − cos²θ)\n• = cos²θ − 1 + cos²θ = 2 cos²θ − 1 = જમણી બાજુ.',
+  },
+  {
+    id: 'imp-m8-6',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 2,
+    boardTag: 'માર્ચ 2025 (18G) PYQ',
+    question: 'કિંમત શોધો: 4 cot² 45° − sec² 60° + sin² 60° + cos² 90°.',
+    answer:
+      '• અહીં cot 45° = 1, sec 60° = 2, sin 60° = √3/2 અને cos 90° = 0.\n• કિંમતો મૂકતાં: = 4(1)² − (2)² + (√3/2)² + (0)²\n• = 4 − 4 + 3/4 + 0 = 3/4.',
+  },
+  {
+    id: 'imp-m8-7',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 2,
+    boardTag: 'જૂન 2025 (18G) PYQ',
+    question: 'જો 4 tan θ = 3 હોય, તો sin θ અને cos θ નું મૂલ્ય મેળવો.',
+    answer:
+      '• 4 tan θ = 3 ⇒ tan θ = 3/4. તેથી સામેની બાજુ = 3k અને પાસેની બાજુ = 4k (જ્યાં k > 0).\n• કર્ણ = √[(3k)² + (4k)²] = √(9k² + 16k²) = √(25k²) = 5k.\n• તેથી sin θ = (3k)/(5k) = 3/5 અને cos θ = (4k)/(5k) = 4/5.',
+  },
+  {
+    id: 'imp-m8-8',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 2,
+    boardTag: 'જૂન 2026 (18G) PYQ',
+    question: 'જો 3 cot θ = 4 હોય, તો sin θ અને cos θ નું મૂલ્ય શોધો.',
+    answer:
+      '• 3 cot θ = 4 ⇒ cot θ = 4/3. તેથી પાસેની બાજુ = 4k અને સામેની બાજુ = 3k (જ્યાં k > 0).\n• કર્ણ = √[(4k)² + (3k)²] = √(16k² + 9k²) = √(25k²) = 5k.\n• તેથી sin θ = 3/5 અને cos θ = 4/5.',
+  },
+  {
+    id: 'imp-m8-9',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 2,
+    boardTag: 'માર્ચ 2026 (18G) PYQ | સ્વાધ્યાય 8.2',
+    question: 'જો tan(A + B) = √3 અને tan(A − B) = 1/√3 (0° < A + B ≤ 90°; A > B), તો A અને B શોધો.',
+    answer:
+      '• tan(A + B) = √3 = tan 60° ⇒ A + B = 60° ... (1)\n• tan(A − B) = 1/√3 = tan 30° ⇒ A − B = 30° ... (2)\n• સમીકરણ (1) અને (2) નો સરવાળો કરતાં: 2A = 90° ⇒ A = 45°.\n• સમીકરણ (1) માં A = 45° મૂકતાં: 45° + B = 60° ⇒ B = 15°.',
+  },
+  {
+    id: 'imp-m8-10',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 2,
+    boardTag: 'જૂન 2026 (18G) PYQ',
+    question: 'જો sin(A + B) = √3/2 અને sin(A − B) = 1/2 (0° < A + B ≤ 90°; A > B), તો A અને B શોધો.',
+    answer:
+      '• sin(A + B) = √3/2 = sin 60° ⇒ A + B = 60° ... (1)\n• sin(A − B) = 1/2 = sin 30° ⇒ A − B = 30° ... (2)\n• બંને સમીકરણોનો સરવાળો કરતાં: 2A = 90° ⇒ A = 45°.\n• સમીકરણ (1) પરથી: B = 60° − 45° = 15°.',
+  },
+  // Ch 8: ત્રિકોણમિતિનો પરિચય — 3 ગુણના IMP અને બોર્ડ PYQs (4 દાખલા)
+  {
+    id: 'imp-m8-11',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 3,
+    boardTag: 'માર્ચ 2024 & જૂન 2026 (12G) PYQ | સ્વાધ્યાય 8.3',
+    question: 'સાબિત કરો કે cos A / (1 + sin A) + (1 + sin A) / cos A = 2 sec A.',
+    answer:
+      '• ડાબી બાજુ = [cos² A + (1 + sin A)²] / [(1 + sin A) cos A]\n• = (cos² A + 1 + 2 sin A + sin² A) / [(1 + sin A) cos A]\n• sin² A + cos² A = 1 મૂકતાં: = (1 + 1 + 2 sin A) / [(1 + sin A) cos A]\n• = (2 + 2 sin A) / [(1 + sin A) cos A] = [2(1 + sin A)] / [(1 + sin A) cos A]\n• = 2 / cos A = 2 sec A = જમણી બાજુ.',
+  },
+  {
+    id: 'imp-m8-12',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 3,
+    boardTag: 'જૂન 2026 (12G) PYQ | સ્વાધ્યાય 8.2',
+    question: 'કિંમત શોધો: (5 cos² 60° + 4 sec² 30° − tan² 45°) / (sin² 30° + cos² 30°).',
+    answer:
+      '• છેદમાં નિત્યસમ મુજબ sin² 30° + cos² 30° = 1 થાય.\n• અંશમાં cos 60° = 1/2, sec 30° = 2/√3 અને tan 45° = 1 મૂકતાં:\n• અંશ = 5(1/2)² + 4(2/√3)² − (1)² = 5/4 + 16/3 − 1\n• લ.સા.અ. 12 લેતાં: = (15 + 64 − 12) / 12 = 67/12.\n• આમ, માંગેલ કિંમત = (67/12) / 1 = 67/12.',
+  },
+  {
+    id: 'imp-m8-13',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 3,
+    boardTag: 'માર્ચ 2026 (12G) PYQ | સ્વાધ્યાય 8.1',
+    question: 'જો cot θ = 7/8 હોય, તો [(1 + sin θ)(1 − sin θ)] / [(1 + cos θ)(1 − cos θ)] ની કિંમત શોધો.',
+    answer:
+      '• (a + b)(a − b) = a² − b² સૂત્ર વાપરતાં:\n• [(1 + sin θ)(1 − sin θ)] / [(1 + cos θ)(1 − cos θ)] = (1 − sin²θ) / (1 − cos²θ)\n• નિત્યસમ sin²θ + cos²θ = 1 મુજબ: = cos²θ / sin²θ = cot²θ\n• cot θ = 7/8 મૂકતાં: = (7/8)² = 49/64.',
+  },
+  {
+    id: 'imp-m8-14',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 3,
+    boardTag: 'માર્ચ 2025 (12G) PYQ | સ્વાધ્યાય 8.3',
+    question: 'સાબિત કરો કે (sin A + cosec A)² + (cos A + sec A)² = 7 + tan² A + cot² A.',
+    answer:
+      '• ડાબી બાજુ = (sin² A + 2 sin A · cosec A + cosec² A) + (cos² A + 2 cos A · sec A + sec² A)\n• sin A · cosec A = 1 અને cos A · sec A = 1 મૂકતાં:\n• = (sin² A + cos² A) + 2(1) + 2(1) + (1 + cot² A) + (1 + tan² A)\n• = 1 + 2 + 2 + 1 + 1 + tan² A + cot² A\n• = 7 + tan² A + cot² A = જમણી બાજુ.',
+  },
+  // Ch 8: ત્રિકોણમિતિનો પરિચય — વધારાના પ્રેક્ટિસ પ્રશ્નો (Extra Practice — 4 દાખલા)
+  {
+    id: 'imp-m8-extra-1',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 2,
+    isExtra: true,
+    boardTag: 'સ્વાધ્યાય 8.1',
+    question: 'જો 15 cot A = 8 હોય, તો sin A અને sec A શોધો.',
+    answer:
+      '• 15 cot A = 8 ⇒ cot A = 8/15.\n• તેથી પાસેની બાજુ = 8k અને સામેની બાજુ = 15k (જ્યાં k > 0).\n• પાયથાગોરસ મુજબ કર્ણ = √[(8k)² + (15k)²] = √(64k² + 225k²) = √(289k²) = 17k.\n• તેથી sin A = 15/17 અને sec A = 17/8.',
+  },
+  {
+    id: 'imp-m8-extra-2',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 3,
+    isExtra: true,
+    boardTag: 'સ્વાધ્યાય 8.3',
+    question: 'સાબિત કરો કે √[(1 + sin A) / (1 − sin A)] = sec A + tan A.',
+    answer:
+      '• ડાબી બાજુના અંશ અને છેદને (1 + sin A) વડે ગુણતાં:\n• √{[(1 + sin A)(1 + sin A)] / [(1 − sin A)(1 + sin A)]} = √[(1 + sin A)² / (1 − sin² A)]\n• 1 − sin² A = cos² A મૂકતાં: = √[(1 + sin A)² / cos² A] = (1 + sin A) / cos A\n• = 1 / cos A + sin A / cos A = sec A + tan A = જમણી બાજુ.',
+  },
+  {
+    id: 'imp-m8-extra-3',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 3,
+    isExtra: true,
+    boardTag: 'માર્ચ 2026 PYQ | સ્વાધ્યાય 8.3',
+    question: 'સાબિત કરો કે (sin θ − 2 sin³θ) / (2 cos³θ − cos θ) = tan θ.',
+    answer:
+      '• ડાબી બાજુ = [sin θ (1 − 2 sin²θ)] / [cos θ (2 cos²θ − 1)].\n• અંશમાં sin²θ = 1 − cos²θ મૂકતાં:\n• 1 − 2 sin²θ = 1 − 2(1 − cos²θ) = 1 − 2 + 2 cos²θ = 2 cos²θ − 1.\n• તેથી = [sin θ (2 cos²θ − 1)] / [cos θ (2 cos²θ − 1)] = sin θ / cos θ = tan θ = જમણી બાજુ.',
+  },
+  {
+    id: 'imp-m8-extra-4',
+    subjectId: 'maths',
+    chapterId: 'm-ch8',
+    marks: 2,
+    isExtra: true,
+    boardTag: 'માર્ચ 2025 PYQ',
+    question: 'જો sin(A − B) = 1/2 અને cos(A + B) = 1/2 (0° < A + B ≤ 90°, A > B), તો A અને B શોધો.',
+    answer:
+      '• sin(A − B) = 1/2 = sin 30° ⇒ A − B = 30° ... (1)\n• cos(A + B) = 1/2 = cos 60° ⇒ A + B = 60° ... (2)\n• સમીકરણ (1) અને (2) નો સરવાળો કરતાં: 2A = 90° ⇒ A = 45°.\n• સમીકરણ (2) માં મૂકતાં: 45° + B = 60° ⇒ B = 15°.',
   },
   // Ch 9: ત્રિકોણમિતિના ઉપયોગો
   {
